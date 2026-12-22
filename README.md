@@ -8,3 +8,4 @@ Static marketing site for Stablekept, the horse care and cost log. No framework,
 - Before launch the site must not claim the app is available. At launch: replace the "Tell me at launch" button with store links, add app store IDs to the structured data.
 - Adding analytics or a form means updating `/privacy/` first.
 - Fonts: Sofia Sans, SIL Open Font License (`assets/fonts/OFL.txt`).
+- Guides with `"draft"` in the metadata are not built. The vaccination and deworming guides wait for a vet's review; remove the key to publish them.

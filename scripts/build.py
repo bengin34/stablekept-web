@@ -40,15 +40,20 @@ def page(path, l, title, desc, body, alt=None, ld=None, hero=False, noindex=Fals
     out.parent.mkdir(parents=True, exist_ok=True); out.write_text(doc)
     if not noindex: pages.append((path, updated))
 
+held = []  # drafts: not published, links to them become plain text
 def guides(l):
     out = []
     for f in sorted((R / 'content/guides' / l).glob('*.html')):
-        first, _, body = f.read_text().partition('\n'); m = json.loads(first); m['slug'] = f.stem; m['body'] = body; out.append(m)
+        first, _, body = f.read_text().partition('\n'); m = json.loads(first); m['slug'] = f.stem
+        if m.get('draft'): held.append(f"{L[l]['guides']}{f.stem}/"); continue
+        m['body'] = body; out.append(m)
     return out
 
 for d in ['guides', 'de', 'horse-care-schedule', 'horse-cost-calculator', 'privacy', 'impressum']: shutil.rmtree(R / d, ignore_errors=True)
 G = {l: guides(l) for l in L}
 for l in L:
+    for m in G[l]:
+        for h in held: m['body'] = re.sub(rf'<a href="{re.escape(h)}">(.*?)</a>', r'\1', m['body'], flags=re.S)
     if not G[l]: L[l]['nav'] = [n for n in L[l]['nav'] if n[0] != L[l]['guides']]  # hide the hub until guides exist
 
 # ---------- home ----------
