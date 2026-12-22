@@ -3,7 +3,7 @@
 import json, re, shutil, html
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
-URL = 'https://stablekept.com'; MAIL = 'support@qrodesk.com'; TODAY = '2026-12-22'
+URL = 'https://stablekept.com'; MAIL = 'support@stablekept.com'; TODAY = '2026-12-22'
 e = html.escape
 pages = []
 
