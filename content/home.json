@@ -1,0 +1,417 @@
+{
+ "en": {
+  "title": "Stablekept: Horse Care Log and Cost Tracker",
+  "desc": "See which horse needs the farrier, vet or vaccines at a glance, and what each one costs. A care and cost log for owners, in development.",
+  "h1": "Care you can read from across the yard.",
+  "lede": "Every recurring job is a rail on your horse’s fence. When one is overdue, the rail is on the ground. Stablekept keeps the dates, the history and the bills for every horse you own.",
+  "cta": "Plan your horse’s care",
+  "cta_href": "/horse-care-schedule/",
+  "notify": "Tell me at launch",
+  "mail_subject": "Tell me when Stablekept launches",
+  "demo": {
+   "down": "One rail down.",
+   "clear": "Clear round.",
+   "lift": "Mark farrier done",
+   "again": "Knock it down again",
+   "fresh": [
+    "Due in 6 weeks",
+    "",
+    "Due in 12 months",
+    "",
+    ""
+   ],
+   "items": [
+    {
+     "name": "Farrier",
+     "text": "4 days overdue",
+     "state": "down",
+     "frac": 0
+    },
+    {
+     "name": "Vet check",
+     "text": "Due in 7 months",
+     "state": "ok",
+     "frac": 0.6
+    },
+    {
+     "name": "Vaccination",
+     "text": "Due in 9 days",
+     "state": "soon",
+     "frac": 0.05
+    },
+    {
+     "name": "Dentist",
+     "text": "Due in 5 months",
+     "state": "ok",
+     "frac": 0.42
+    },
+    {
+     "name": "Egg count",
+     "text": "Due in 4 months",
+     "state": "ok",
+     "frac": 0.68
+    }
+   ]
+  },
+  "s1": "One look, then back to the horses",
+  "s1p": "Today shows every horse as a fence and lists only what needs you. Marking a job done takes two taps, also with gloves on.",
+  "s1r": [
+   [
+    "Your own intervals",
+    "Six weeks for one horse, eight for the other. You set them with your vet and farrier."
+   ],
+   [
+    "A history that travels",
+    "Share a care summary with a vet, a groom or a buyer as text or PDF."
+   ],
+   [
+    "Works without signal",
+    "Records live on your phone. No account needed."
+   ]
+  ],
+  "alt1": "Stablekept Today screen: three horses drawn as fences, one farrier visit overdue",
+  "s2": "Know what each horse costs",
+  "s2p": "The price of a visit goes into the books when you mark it done. Add board, feed and show fees once, and monthly costs repeat by themselves.",
+  "s2r": [
+   [
+    "By horse",
+    "See who is expensive this month, and compare with the last one."
+   ],
+   [
+    "By category",
+    "Board, vet, farrier, training, shows."
+   ],
+   [
+    "In your currency",
+    "Euro, dollar, pound and more."
+   ]
+  ],
+  "alt2": "Stablekept Costs screen with monthly total and cost per horse",
+  "s3": "Free tools and guides",
+  "tools": [
+   [
+    "/horse-care-schedule/",
+    "Horse care schedule planner",
+    "Turn last-done dates into due dates and add them to your calendar."
+   ],
+   [
+    "/horse-cost-calculator/",
+    "Horse cost calculator",
+    "What your horse costs per year, month and day."
+   ]
+  ],
+  "s4": "Questions",
+  "faq": [
+   [
+    "When can I download it?",
+    "Stablekept is still in development for iPhone and Android. Write to us and we will tell you when it is out."
+   ],
+   [
+    "Will it track my rides?",
+    "No. There are good apps for ride tracking. Stablekept looks after care, history and costs."
+   ],
+   [
+    "What will it cost?",
+    "One horse will be free. Several horses, cost breakdowns and PDF summaries will need a subscription."
+   ],
+   [
+    "Where is my data?",
+    "On your phone. There is no account, and we do not receive your horse’s records."
+   ],
+   [
+    "Can I use the planner now?",
+    "Yes. The care planner and the cost calculator on this site are free and need no sign-up."
+   ]
+  ],
+  "gt": "Horse Care Guides for Owners | Stablekept",
+  "gh": "Horse care guides",
+  "gd": "Short, sourced answers about farrier visits, vaccination, deworming, costs and records.",
+  "calc": {
+   "title": "Horse Cost Calculator: Yearly and Monthly Cost",
+   "desc": "Add up board, feed, farrier, vet, insurance and lessons to see what your horse costs per year, month and day. Free, no sign-up.",
+   "h1": "Horse cost calculator",
+   "lede": "Put in your own numbers. The total covers a full year, because farrier, vet and insurance rarely fall in the same month.",
+   "cur": "USD",
+   "curl": "Currency",
+   "year": "Per year",
+   "ex": "The amounts shown first are examples to overwrite, not averages.",
+   "labels": {
+    "per": "{m} a month, {d} a day",
+    "board": "Board",
+    "feed": "Feed and bedding",
+    "farrier": "Farrier",
+    "vet": "Vet and dental",
+    "insurance": "Insurance",
+    "lessons": "Lessons and training",
+    "tack": "Tack and shows",
+    "reserve": "Emergency reserve"
+   },
+   "fields": [
+    [
+     "horses",
+     "Horses",
+     "Board, feed, farrier, vet, insurance and reserve count per horse",
+     1
+    ],
+    [
+     "board",
+     "Board",
+     "per month",
+     500
+    ],
+    [
+     "feed",
+     "Extra feed and bedding",
+     "per month",
+     60
+    ],
+    [
+     "farrier",
+     "Farrier",
+     "per visit",
+     120
+    ],
+    [
+     "weeks",
+     "Farrier every … weeks",
+     "6 to 8 is common in summer",
+     7
+    ],
+    [
+     "vet",
+     "Routine vet and dental",
+     "per year",
+     750
+    ],
+    [
+     "insurance",
+     "Insurance",
+     "per year",
+     400
+    ],
+    [
+     "lessons",
+     "Lessons and training",
+     "per month, all horses",
+     200
+    ],
+    [
+     "tack",
+     "Tack, clothing, shows",
+     "per year, all horses",
+     600
+    ],
+    [
+     "reserve",
+     "Emergency reserve",
+     "per month",
+     100
+    ]
+   ],
+   "body": "<h2>How your total compares</h2><p>A 2023 survey of 1,231 US owners by Synchrony put basic yearly spending at about $8,600 for a horse kept at home, $11,800 for a recreational horse and $26,000 for a competition horse. With events and running costs the figures rose to $11,538, $16,460 and $36,851.</p><p>A University of Tennessee thesis with 2021 data found a lower average of $6,719 per animal. The studies asked different people and counted different things, so your own list is the better guide.</p><h2>Costs owners forget</h2><ul><li>Emergency vet calls outside working hours</li><li>Vet travel fees, split or not</li><li>Blankets, repairs and replacement tack</li><li>Transport, and board while you are away</li><li>Care in retirement</li></ul><p>To see when the next bills are due, use the <a href=\"/horse-care-schedule/\">care schedule planner</a>.</p><h2>Sources</h2><ul class=\"src\"><li><a href=\"https://thehorse.com/1124661/the-current-costs-of-horse-ownership/\">The Horse: The current costs of horse ownership</a>, reporting both studies</li><li><a href=\"https://extension.umn.edu/horse-health/caring-your-horses-hooves\">University of Minnesota Extension</a>, trimming intervals</li></ul>"
+  }
+ },
+ "de": {
+  "title": "Stablekept: Pflege und Kosten deiner Pferde im Blick",
+  "desc": "Sieh auf einen Blick, welches Pferd Hufschmied, Tierarzt oder Impfung braucht und was es kostet. Pflege- und Kostenbuch, in Entwicklung.",
+  "h1": "Alles im Lot? Ein Blick genügt.",
+  "lede": "Jede regelmäßige Pflege ist eine Stange am Hindernis deines Pferdes. Ist etwas überfällig, liegt die Stange am Boden. Stablekept merkt sich Termine, Verlauf und Rechnungen für jedes deiner Pferde.",
+  "cta": "Pferdekosten berechnen",
+  "cta_href": "/de/pferdekosten-rechner/",
+  "notify": "Zum Start Bescheid geben",
+  "mail_subject": "Bitte Bescheid geben, wenn Stablekept startet",
+  "demo": {
+   "down": "Eine Stange liegt.",
+   "clear": "Fehlerfrei.",
+   "lift": "Hufschmied erledigt",
+   "again": "Noch einmal abwerfen",
+   "fresh": [
+    "In 6 Wochen fällig",
+    "",
+    "In 6 Monaten fällig",
+    "",
+    ""
+   ],
+   "items": [
+    {
+     "name": "Hufschmied",
+     "text": "4 Tage überfällig",
+     "state": "down",
+     "frac": 0
+    },
+    {
+     "name": "Tierarzt",
+     "text": "In 7 Monaten fällig",
+     "state": "ok",
+     "frac": 0.6
+    },
+    {
+     "name": "Impfung",
+     "text": "In 9 Tagen fällig",
+     "state": "soon",
+     "frac": 0.05
+    },
+    {
+     "name": "Zähne",
+     "text": "In 5 Monaten fällig",
+     "state": "ok",
+     "frac": 0.42
+    },
+    {
+     "name": "Kotprobe",
+     "text": "In 2 Monaten fällig",
+     "state": "ok",
+     "frac": 0.68
+    }
+   ]
+  },
+  "s1": "Kurz schauen, zurück zum Pferd",
+  "s1p": "„Heute“ zeigt jedes Pferd als Hindernis und listet nur, was ansteht. Erledigt ist etwas mit zwei Fingertipps, auch mit Handschuhen.",
+  "s1r": [
+   [
+    "Deine eigenen Abstände",
+    "Sechs Wochen beim einen, acht beim anderen. Du legst sie mit Tierarzt und Hufschmied fest."
+   ],
+   [
+    "Ein Verlauf zum Weitergeben",
+    "Teile die Pflegeübersicht als Text oder PDF mit Tierarzt, Pfleger oder Käufer."
+   ],
+   [
+    "Ohne Empfang nutzbar",
+    "Die Daten liegen auf deinem Handy. Ein Konto brauchst du nicht."
+   ]
+  ],
+  "alt1": "Stablekept Startansicht (englisch): drei Pferde als Hindernisse, ein Hufschmiedtermin ist überfällig",
+  "s2": "Wissen, was jedes Pferd kostet",
+  "s2p": "Der Preis eines Termins landet in der Übersicht, sobald du ihn abhakst. Stallmiete und Futter trägst du einmal ein, monatliche Kosten laufen weiter.",
+  "s2r": [
+   [
+    "Pro Pferd",
+    "Sieh, wer diesen Monat teuer war, auch im Vergleich zum Vormonat."
+   ],
+   [
+    "Nach Kategorie",
+    "Stall, Tierarzt, Hufschmied, Training, Turnier."
+   ],
+   [
+    "In deiner Währung",
+    "Euro, Franken und weitere."
+   ]
+  ],
+  "alt2": "Stablekept Kostenansicht (englisch) mit Monatssumme und Kosten pro Pferd",
+  "s3": "Kostenlose Hilfen",
+  "tools": [
+   [
+    "/de/pferdekosten-rechner/",
+    "Pferdekosten-Rechner",
+    "Was dein Pferd im Jahr, im Monat und am Tag kostet."
+   ]
+  ],
+  "s4": "Fragen",
+  "faq": [
+   [
+    "Wann kann ich die App laden?",
+    "Stablekept ist noch in Entwicklung, für iPhone und Android. Schreib uns, dann sagen wir dir zum Start Bescheid."
+   ],
+   [
+    "Zeichnet die App Ritte auf?",
+    "Nein. Dafür gibt es gute Apps. Stablekept kümmert sich um Pflege, Verlauf und Kosten."
+   ],
+   [
+    "Was wird sie kosten?",
+    "Ein Pferd wird kostenlos sein. Für mehrere Pferde, die Kostenauswertung und PDF-Übersichten wird es ein Abo geben."
+   ],
+   [
+    "Wo liegen meine Daten?",
+    "Auf deinem Handy. Es gibt kein Konto, und wir erhalten die Daten deiner Pferde nicht."
+   ]
+  ],
+  "gt": "Ratgeber zur Pferdepflege | Stablekept",
+  "gh": "Ratgeber zur Pferdepflege",
+  "gd": "Kurze Antworten mit Quellen zu Hufschmied, Impfung, Entwurmung und Kosten.",
+  "calc": {
+   "title": "Pferdekosten-Rechner: Kosten pro Jahr und Monat",
+   "desc": "Stallmiete, Futter, Hufschmied, Tierarzt und Versicherung zusammenrechnen: Was kostet dein Pferd im Jahr, im Monat und am Tag? Kostenlos.",
+   "h1": "Pferdekosten-Rechner",
+   "lede": "Trag deine eigenen Beträge ein. Gerechnet wird ein ganzes Jahr, denn Hufschmied, Tierarzt und Versicherung kommen selten im selben Monat.",
+   "cur": "EUR",
+   "curl": "Währung",
+   "year": "Pro Jahr",
+   "ex": "Die Beträge zu Beginn sind Beispiele zum Überschreiben, keine Durchschnittswerte.",
+   "labels": {
+    "per": "{m} im Monat, {d} am Tag",
+    "board": "Stallmiete",
+    "feed": "Futter und Einstreu",
+    "farrier": "Hufschmied",
+    "vet": "Tierarzt und Zähne",
+    "insurance": "Versicherungen",
+    "lessons": "Unterricht und Beritt",
+    "tack": "Ausrüstung und Turnier",
+    "reserve": "Rücklage"
+   },
+   "fields": [
+    [
+     "horses",
+     "Pferde",
+     "Stall, Futter, Hufschmied, Tierarzt, Versicherung und Rücklage zählen pro Pferd",
+     1
+    ],
+    [
+     "board",
+     "Stallmiete",
+     "pro Monat",
+     400
+    ],
+    [
+     "feed",
+     "Zusatzfutter und Einstreu",
+     "pro Monat",
+     50
+    ],
+    [
+     "farrier",
+     "Hufschmied",
+     "pro Termin",
+     90
+    ],
+    [
+     "weeks",
+     "Hufschmied alle … Wochen",
+     "je nach Huf und Beschlag",
+     7
+    ],
+    [
+     "vet",
+     "Tierarzt, Impfung, Zähne",
+     "pro Jahr, Routine",
+     500
+    ],
+    [
+     "insurance",
+     "Versicherungen",
+     "pro Jahr, z. B. Haftpflicht und OP",
+     500
+    ],
+    [
+     "lessons",
+     "Unterricht und Beritt",
+     "pro Monat, alle Pferde",
+     120
+    ],
+    [
+     "tack",
+     "Ausrüstung und Turnier",
+     "pro Jahr, alle Pferde",
+     500
+    ],
+    [
+     "reserve",
+     "Rücklage für Notfälle",
+     "pro Monat",
+     100
+    ]
+   ],
+   "body": "<h2>Was oft vergessen wird</h2><ul><li>Notdienst des Tierarztes nachts und am Wochenende</li><li>Anfahrtskosten, wenn sich niemand anschließt</li><li>Decken, Reparaturen und neue Ausrüstung</li><li>Transport und Betreuung im Urlaub</li><li>Die Jahre nach der aktiven Zeit</li></ul><h2>So rechnet der Rechner</h2><p>Monatliche Beträge werden mal zwölf genommen, Hufschmiedtermine ergeben sich aus 52 Wochen geteilt durch deinen Abstand. Unterricht und Ausrüstung zählen einmal für alle Pferde, alles andere pro Pferd. Deine Eingaben bleiben im Browser.</p>"
+  }
+ }
+}
