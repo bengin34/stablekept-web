@@ -1,0 +1,36 @@
+{
+"en": {
+"title": "Support | Stablekept",
+"desc": "Help with Stablekept: reminders, backup and new phone, restoring purchases, cancelling Pro, refunds and deleting your data. Contact us by email.",
+"h1": "Support",
+"lede": "Something not working? Write to us in English or German.",
+"cta": "Email support",
+"sections": [
+["What to write", ["Tell us your phone model, its system version and what you tapped just before the problem. A screenshot helps. We cannot see your horses or records, so describe what you see."]],
+["Reminders do not arrive", ["Open Settings in the app and check that “Notify me when care is due” is on and the time of day is right. If the app says notifications are switched off, allow them for Stablekept in your phone’s system settings."]],
+["New phone or backup", ["Your records are stored only on your phone. In Settings, tap “Save a backup” and keep the file somewhere safe. On the new phone, tap “Restore from a backup” and choose that file.", "Restoring replaces everything already in the app on that phone. Photos are not part of the backup file. The file is not encrypted, so share it with care."]],
+["Pro is missing after you paid", ["Use the same Apple or Google account you bought it with. Open Settings and tap “Restore purchases”. If Pro stays locked, write to us."]],
+["Cancel Pro", ["Subscriptions are managed by the store, and deleting the app does not cancel one. <a href=\"https://support.apple.com/118428\">Cancel with Apple</a> or <a href=\"https://support.google.com/googleplay/answer/7018481\">cancel with Google Play</a>.", "When Pro ends, your horses and records stay readable and editable."]],
+["Refunds", ["Apple and Google take the payment and decide on refunds. <a href=\"https://reportaproblem.apple.com/\">Ask Apple</a> or <a href=\"https://support.google.com/googleplay/answer/2479637\">ask Google Play</a>."]],
+["Delete your data", ["In Settings, “Erase everything” deletes all horses, care, entries and costs from your phone. This cannot be undone, so save a backup first if you may need them. There is no account to delete."]],
+["A sick or injured horse", ["Call your vet. Stablekept is a record book and does not give veterinary advice."]]
+]
+},
+"de": {
+"title": "Hilfe und Kontakt | Stablekept",
+"desc": "Hilfe zu Stablekept: Erinnerungen, Sicherung und neues Handy, Käufe wiederherstellen, Pro kündigen, Erstattung und Daten löschen. Kontakt per E-Mail.",
+"h1": "Hilfe",
+"lede": "Etwas klappt nicht? Schreib uns auf Deutsch oder Englisch.",
+"cta": "E-Mail schreiben",
+"sections": [
+["Was in die E-Mail gehört", ["Nenn uns dein Handymodell, die Systemversion und was du zuletzt angetippt hast. Ein Screenshot hilft. Wir können deine Pferde und Einträge nicht sehen, beschreib also bitte, was du siehst."]],
+["Erinnerungen kommen nicht an", ["Öffne in der App die Einstellungen und prüfe, ob „Benachrichtigen, wenn Pflege fällig ist“ an ist und die Uhrzeit stimmt. Meldet die App, dass Mitteilungen ausgeschaltet sind, erlaube sie für Stablekept in den Systemeinstellungen."]],
+["Neues Handy oder Sicherung", ["Deine Daten liegen nur auf deinem Handy. Tippe in den Einstellungen auf „Sicherung speichern“ und bewahre die Datei sicher auf. Tippe auf dem neuen Handy auf „Aus Sicherung wiederherstellen“ und wähle die Datei.", "Das Wiederherstellen ersetzt alles, was dort schon in der App steht. Fotos sind nicht enthalten. Die Datei ist nicht verschlüsselt, gib sie also mit Bedacht weiter."]],
+["Pro fehlt nach dem Kauf", ["Nutze dasselbe Apple- oder Google-Konto wie beim Kauf. Öffne die Einstellungen und tippe auf „Käufe wiederherstellen“. Bleibt Pro gesperrt, schreib uns."]],
+["Pro kündigen", ["Abos verwaltet der Store. Die App zu löschen kündigt das Abo nicht. <a href=\"https://support.apple.com/de-de/118428\">Bei Apple kündigen</a> oder <a href=\"https://support.google.com/googleplay/answer/7018481?hl=de\">bei Google Play kündigen</a>.", "Wenn Pro endet, kannst du deine Pferde und Einträge weiter lesen und bearbeiten."]],
+["Erstattung", ["Apple und Google wickeln die Zahlung ab und entscheiden über Erstattungen. <a href=\"https://reportaproblem.apple.com/\">Bei Apple anfragen</a> oder <a href=\"https://support.google.com/googleplay/answer/2479637?hl=de\">bei Google Play anfragen</a>."]],
+["Daten löschen", ["„Alles löschen“ in den Einstellungen entfernt alle Pferde, Pflege, Einträge und Kosten von deinem Handy. Das lässt sich nicht rückgängig machen. Speichere vorher eine Sicherung, falls du die Daten noch brauchst. Ein Konto gibt es nicht."]],
+["Krankes oder verletztes Pferd", ["Ruf deine Tierarztpraxis an. Stablekept ist ein Pflegebuch und gibt keinen tierärztlichen Rat."]]
+]
+}
+}
