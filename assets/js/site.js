@@ -34,7 +34,18 @@
     });
     return L.concat('END:VCALENDAR').join('\r\n') + '\r\n';
   }
-  const api = { addInterval, status, yearly, ics };
+  /* one rail of the home page fence, `days` after the base date; `done` = days on which it was marked done */
+  function railAt(it, base, days, done, t) {
+    const on = (n) => iso(parse(base) + n * DAY), last = Math.max(-it.ago, ...done.filter((x) => x <= days));
+    const s = status(on(last), it.n, it.unit, on(days)), n = Math.abs(s.left);
+    const text = s.left < 0 ? (n === 1 ? t.over1 : t.over.replace('{d}', n)) : n === 0 ? t.today : n === 1 ? t.in1 : n < 21 ? t.days.replace('{d}', n) : t.weeks.replace('{d}', Math.round(n / 7));
+    return { state: s.state, frac: s.frac, text };
+  }
+  function headline(states, t) {
+    const k = states.includes('down') ? 'down' : 'soon', n = states.filter((x) => x === k).length;
+    return n === 0 ? t.clear : n === 1 ? t[k + '1'] : t[k].replace('{d}', t.num[n]);
+  }
+  const api = { addInterval, status, yearly, ics, railAt, headline };
   if (typeof module !== 'undefined') { module.exports = api; return; }
 
   /* ---------- fence ---------- */
@@ -58,17 +69,32 @@
     });
   }
 
-  /* ---------- hero demo ---------- */
+  /* ---------- home page fence ---------- */
   const demo = document.getElementById('demo');
   if (demo) {
-    const T = JSON.parse(demo.dataset.t), say = document.getElementById('say'), btn = document.getElementById('lift');
-    let done = false;
+    const { base, items, t } = JSON.parse(demo.dataset.t), $ = (id) => document.getElementById(id), wk = $('wk'), say = $('say');
+    const rails = [...demo.querySelectorAll('li')], done = items.map(() => []);
     const show = () => {
-      drawFence(demo, T.items.map((x, i) => ({ ...x, color: 'var(--oxford)', ...(done && x.state !== 'ok' ? { state: 'ok', frac: 1, text: T.fresh[i] } : {}) })));
-      say.textContent = done ? T.clear : T.down; say.style.color = done ? '' : 'var(--down)'; btn.textContent = done ? T.again : T.lift;
+      const w = Number(wk.value); let fallen = 0;
+      const states = rails.map((li, i) => {
+        const r = railAt(items[i], base, w * 7, done[i], t), p = li.querySelector('.pole');
+        li.className = r.state; li.querySelector('span').textContent = r.text; p.className = 'pole ' + r.state;
+        p.style.setProperty('--c', r.state === 'down' ? 'var(--down)' : 'var(--oxford)'); p.style.setProperty('--f', r.state === 'down' ? '100%' : r.frac * 100 + '%');
+        p.style.setProperty('--s', r.state === 'down' ? fallen++ : 0);
+        return r.state;
+      });
+      const h = headline(states, t); if (say.textContent !== h) say.textContent = h;
+      say.className = 'say ' + (fallen ? 'down' : ''); wk.setAttribute('aria-valuetext', $('wko').textContent = w === 0 ? t.now : w === 1 ? t.week : t.wks.replace('{d}', w));
     };
-    btn.addEventListener('click', () => { done = !done; show(); });
-    show();
+    rails.forEach((li, i) => { const b = li.querySelector('button'); b.hidden = false; b.addEventListener('click', () => { done[i].push(wk.value * 7); show(); }); });
+    demo.closest('.hero').querySelectorAll('.time [hidden]').forEach((x) => { x.hidden = false; });
+    wk.addEventListener('input', show); show();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let left = [...document.querySelectorAll('main section:not(.hero) :is(h2, .lede, li, dl > div, table, details, .big, .two p, .more .ph, .end .btn, .end .mf)')].filter((x) => x.getBoundingClientRect().top > innerHeight);
+      left.forEach((x) => x.classList.add('wait')); requestAnimationFrame(() => left.forEach((x) => x.classList.add('rise')));
+      const reveal = () => { const now = left.filter((x) => x.getBoundingClientRect().top < innerHeight * 0.94); left = left.filter((x) => !now.includes(x)); now.forEach((x, k) => { x.style.transitionDelay = Math.min(k, 6) * 70 + 'ms'; x.classList.remove('wait'); }); };
+      addEventListener('scroll', reveal, { passive: true }); addEventListener('resize', reveal);
+    }
   }
 
   /* ---------- planner ---------- */

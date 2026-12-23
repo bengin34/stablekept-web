@@ -8,4 +8,13 @@ assert.equal(a.status('2026-11-10', 6, 'w', '2026-12-22').left, 0); assert.equal
 const y = a.yearly({ horses: 2, board: 100, feed: 0, farrier: 50, weeks: 6.5, vet: 10, insurance: 0, lessons: 5, tack: 7, reserve: 0 });
 assert.equal(y.board, 2400); assert.equal(y.farrier, 800); assert.equal(y.lessons, 60); assert.equal(y.tack, 7);
 const c = a.ics([{ due: '2026-12-31', n: 6, unit: 'w', title: 'A, b' }], '20261222T000000Z'); assert(c.includes('DTEND;VALUE=DATE:20270101')); assert(c.includes('SUMMARY:A\\, b')); assert(c.includes('FREQ=WEEKLY;INTERVAL=6'));
+// home page fence: the state written into the HTML is the one the script draws first; a done rail holds until its interval ends
+const H = JSON.parse(fs.readFileSync(new URL('../content/home.json', import.meta.url), 'utf8'));
+for (const l in H) {
+  const d = H[l].demo, first = d.items.map((it) => a.railAt(it, d.base, 0, [], d.t));
+  assert.deepEqual(first.map((r) => [r.state, Math.round(r.frac * 100) / 100, r.text]).join('|'), d.first.join('|')); assert.equal(a.headline(first.map((r) => r.state), d.t), d.say);
+  const f = (day, done) => a.railAt(d.items[0], d.base, day, done, d.t).state;
+  assert.equal(f(0, [0]), 'ok'); assert.equal(f(42, [0]), 'soon'); assert.equal(f(49, [0]), 'down'); assert.equal(f(0, [7]), 'down'); assert.equal(f(49, [0, 49]), 'ok');
+  assert.equal(a.headline(['ok', 'ok'], d.t), d.t.clear);
+}
 console.log('selftest ok');
