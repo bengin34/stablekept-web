@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds the static site into the repo root. Edit this file, content/ or assets/; never the generated HTML."""
 import json, re, shutil, html
+from datetime import date, timedelta
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 URL = 'https://stablekept.com'; MAIL = 'support@stablekept.com'; TODAY = '2026-12-22'
@@ -24,15 +25,14 @@ def page(path, l, title, desc, body, alt=None, ld=None, hero=False, noindex=Fals
         links = ''.join(f'<link rel="alternate" hreflang="{k}" href="{URL}{v}">' for k, v in sorted(pair.items())) + f'<link rel="alternate" hreflang="x-default" href="{URL}{pair["en"]}">'
     head = top(l, hero, alt)
     lds = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>' if ld else ''
-    main = f'<div class="hero">{head}<main id="main">{body[0]}</div>{body[1]}</main>' if hero else f'{head}<main id="main">{body}</main>'
     doc = f'''<!doctype html>
 <html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{URL}{path}">'}{links}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Stablekept"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{URL}{path}"><meta property="og:image" content="{URL}/assets/img/og.png"><meta property="og:locale" content="{'de_DE' if l=='de' else 'en_US'}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{'#17402f' if hero else '#f1f3ee'}"><link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/sofia-cond-800.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css">{lds}</head>
-<body><a class="skip" href="#main">{x['skip']}</a>
-{main}
+<body{' class="home"' if hero else ''}><a class="skip" href="#main">{x['skip']}</a>
+{head}<main id="main">{body}</main>
 <footer><div class="w"><a class="brand" href="{x['home']}">Stablekept</a><span>{x['foot']}</span><a href="{x['support']}">{x['sname']}</a><a href="/privacy/">{x['privacy']}</a><a href="/impressum/">Impressum</a><a href="mailto:{MAIL}">{x['contact']}</a></div></footer>
 <script src="/assets/js/site.js" defer></script></body></html>
 '''
@@ -58,21 +58,52 @@ for l in L:
 
 # ---------- home ----------
 H = json.loads((R / 'content/home.json').read_text())
+TODAY_D = date(2026, 12, 22)  # the sample yard's fixed day, same as the app screens
+YARD = [  # invented horses: days until farrier, vaccination, dentist, vet check
+ ('Quintessa', 31, 120, 140, 202), ('Halcyon Days', 24, 88, 260, 150), ('Oro Viejo', 38, 151, 77, 95), ('Marlene', 29, 60, 210, 230),
+ ('Kasimir', 40, 133, 188, 61), ('Bluebell', 22, 170, 98, 180), ('Falada', -4, 75, 205, 118), ('Fjalar', 35, 44, 160, 200),
+ ('Pepper', 27, 101, 245, 84), ('Donna Clara', 33, 162, 52, 190), ('Moritz', 19, 92, 230, 142), ('Sultan', 36, 57, 121, 265)]
+SPAN = (42, 182, 365, 365)
+PAINT = ['oxford', 'turf', 'ochre', 'plum', 'teal', 'slate']
+
+def pole(state, frac, color, extra=''):
+    return f'<i class="pole {state}" style="--c:var(--{"down" if state == "down" else color});--f:{100 if state == "down" else round(frac * 100)}%{extra}"></i>'
+
+def mini(states, color):  # one small fence; states = [(state, painted part)]
+    n = len(states); k = 0; out = ''
+    for i, (s, f) in enumerate(states):
+        out += pole(s, f, color, f';--i:{i}' if s != 'down' else f';--i:{n}')
+    return f'<span class="mf" style="--n:{n}" aria-hidden="true">{out}</span>'
+
 def home(l):
-    c = H[l]; g = G[l][:6]
-    shot = lambda n, a: f'<img class="shot" src="/assets/img/{n}-390.webp" srcset="/assets/img/{n}-390.webp 390w,/assets/img/{n}-780.webp 780w" sizes="330px" width="390" height="844" loading="lazy" alt="{e(a)}">'
-    rules = lambda r: '<ul class="rules">' + ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in r) + '</ul>'
-    subj = c['mail_subject'].replace(' ', '%20')
-    hero = f'''<div class="w hg"><div><h1>{e(c['h1'])}</h1><p class="lede">{e(c['lede'])}</p><div class="row"><a class="btn" href="{c['cta_href']}">{e(c['cta'])}</a><a class="btn line" href="mailto:{MAIL}?subject={subj}">{e(c['notify'])}</a></div></div>
-<div><p class="say" id="say" aria-live="polite">{e(c['demo']['down'])}</p><div class="fence" id="demo" data-t="{e(json.dumps(c['demo'], ensure_ascii=False))}" style="--n:5;min-height:368px"></div><button class="btn" id="lift" type="button" style="width:100%">{e(c['demo']['lift'])}</button></div></div>'''
-    tools = ''.join(f'<li><a href="{h}"><b>{e(t)}</b><span>{e(d)}</span><span class="go" aria-hidden="true">→</span></a></li>' for h, t, d in c['tools'] + [[f"{L[l]['guides']}{m['slug']}/", m['h1'], m['short']] for m in g])
+    c = H[l]; g = G[l][:6]; d = c['demo']; t = d['t']; mail = f"mailto:{MAIL}?subject={c['mail_subject'].replace(' ', '%20')}"
+    img = lambda n, w, h, sizes, a, small=390, big=780, x='loading="lazy"': f'<img src="/assets/img/{n}-{small}.webp" srcset="/assets/img/{n}-{small}.webp {small}w,/assets/img/{n}-{big}.webp {big}w" sizes="{sizes}" width="{w}" height="{h}" {x} alt="{e(a)}">'
+    # first state of the live fence without script; site.js redraws it, selftest.mjs checks both agree
+    rails = ''.join(f'<li class="{s}" style="--i:{i}"><div class="lab"><b>{e(it["name"])}</b><span>{e(tx)}</span><button type="button" hidden aria-label="{e(it["name"])}: {e(t["done"])}">{e(t["done"])}</button></div>{pole(s, f, "oxford", ";--k:" + str(len(d["items"]) - i))}</li>' for i, (it, (s, f, tx)) in enumerate(zip(d['items'], d['first'])))
+    hero = f'''<div class="w h"><div class="ht"><h1>{e(c['h1'])}</h1><p class="lede">{e(c['lede'])}</p><div class="row"><a class="btn" href="{c['cta_href']}">{e(c['cta'])}</a><a class="btn line" href="{mail}">{e(c['notify'])}</a></div></div>
+{img('jump', 1500, 1058, '(max-width:860px) 92vw, 640px', d['jumpalt'], 760, 1500, 'class="jump" fetchpriority="high"')}
+<div class="run" id="demo" data-t="{e(json.dumps({k: d[k] for k in ('base', 'items', 't')}, ensure_ascii=False))}" style="--n:{len(d['items'])}"><ul>{rails}</ul></div>
+<div class="time"><p class="say" id="say" role="status">{e(d['say'])}</p><p class="hint" id="hint" hidden>{e(d['hint'])}</p><div class="sl" hidden><label for="wk">{e(d['slide'])}</label><input type="range" id="wk" min="0" max="26" value="0"><output for="wk" id="wko">{e(t['now'])}</output></div></div></div>'''
+    r, y, dn, co, mo, en = (c[k] for k in ('ring', 'yard', 'done', 'cost', 'more', 'end'))
+    legend = ''.join(f'<li>{mini([(s, .85 if s == "ok" else .08)], "oxford")}<h3>{e(h)}</h3><p>{e(p)}</p></li>' for s, h, p in r['rows'])
+    day = lambda n: (lambda x: f'{x.day}.{x.month}.' if l == 'de' else f'{x:%b} {x.day}')(TODAY_D + timedelta(n))
+    rows = ''.join(f'<tr><th scope="row">{h}</th>{"".join(f"<td>{day(n)}</td>" for n in ds)}</tr>' for h, *ds in YARD)
+    yard = ''.join(f'<li>{mini([("down" if n < 0 else "ok", min(1, n / s)) for n, s in zip(ds, SPAN)], PAINT[i % 6])}<b>{h}</b></li>' for i, (h, *ds) in enumerate(YARD))
+    steps = ''.join(f'<li class="{n}"><div class="ph">{img(n, 390, 844, "(max-width:860px) 80vw, 340px", a)}</div><h3>{e(h)}</h3><p>{e(p)}</p></li>' for n, h, p, a in dn['steps'])
+    bars = ''.join(f'<li><b>{e(n)}</b><span>{e(v)}</span>{pole("ok", 1, col, f";width:{x / co["bars"][0][2] * 100:.1f}%")}</li>' for n, v, x, col in co['bars'])
+    more = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in mo['rows'])
+    tools = ''.join(f'<li><a href="{h}"><b>{e(tt)}</b><span>{e(dd)}</span></a></li>' for h, tt, dd in c['tools'] + [[f"{L[l]['guides']}{m['slug']}/", m['h1'], m['short']] for m in g])
     faq = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in c['faq'])
-    rest = f'''<section class="b"><div class="w two">{shot('today', c['alt1'])}<div><h2>{e(c['s1'])}</h2><p style="margin-top:20px">{e(c['s1p'])}</p>{rules(c['s1r'])}</div></div></section>
-<section class="b"><div class="w two"><div><h2>{e(c['s2'])}</h2><p style="margin-top:20px">{e(c['s2p'])}</p>{rules(c['s2r'])}</div>{shot('costs', c['alt2'])}</div></section>
-<section class="b"><div class="w"><h2>{e(c['s3'])}</h2><ul class="links">{tools}</ul></div></section>
-<section class="b"><div class="w two top"><h2>{e(c['s4'])}</h2><div>{faq}</div></div></section>'''
+    rest = f'''<section class="ring"><div class="w"><h2>{e(r['h'])}</h2><ul class="leg">{legend}</ul></div><figure>{img('ring', 1600, 900, '100vw', r['alt'], 800, 1600)}<figcaption class="w">{e(r['cap'])}</figcaption></figure></section>
+<section class="yard"><div class="w"><h2>{e(y['h'])}</h2><p class="lede">{e(y['p'])}</p><div class="cmp"><table><caption>{e(y['cap'])}</caption><thead><tr>{"".join(f'<th scope="col">{e(x)}</th>' for x in y['cols'])}</tr></thead><tbody>{rows}</tbody></table><div><ul class="yd">{yard}</ul><p>{e(y['after'])}</p></div></div></div></section>
+<section class="done"><div class="w"><h2>{e(dn['h'])}</h2><ol>{steps}<li class="up"><div class="ph">{mini([("ok", 1), ("ok", .6), ("soon", .05), ("ok", .5), ("ok", .42), ("ok", .38)], "oxford")}</div><h3>{e(dn['last'][0])}</h3><p>{e(dn['last'][1])}</p></li></ol></div></section>
+<section class="cost"><div class="w"><div class="two"><h2>{e(co['h'])}</h2><p>{e(co['p'])}</p></div><p class="big">{e(co['sum'])}</p><ul class="bars">{bars}</ul><p>{e(co['note'])}</p></div></section>
+<section class="more"><div class="w"><div class="ph">{img('horse', 390, 844, '(max-width:860px) 80vw, 440px', mo['alt'])}</div><div><h2>{e(mo['h'])}</h2><dl>{more}</dl></div></div></section>
+<section class="tools"><div class="w"><h2>{e(c['s3'])}</h2><ul>{tools}</ul></div></section>
+<section class="faq"><div class="w"><h2>{e(c['s4'])}</h2><div>{faq}</div></div></section>
+<section class="end"><div class="w"><div><h2>{e(en['h'])}</h2><p class="lede">{e(en['p'])}</p><a class="btn" href="{mail}">{e(c['notify'])}</a></div>{mini([("ok", 1)] * 4, "oxford")}</div></section>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Stablekept', 'url': URL + L[l]['home'], 'inLanguage': l}, {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Stablekept', 'url': URL + '/', 'logo': URL + '/assets/img/icon-512.png'}]
-    page(L[l]['home'], l, c['title'], c['desc'], (hero, rest), alt=L[l]['other'][0], ld=ld, hero=True)
+    page(L[l]['home'], l, c['title'], c['desc'], f'<section class="hero">{hero}</section>{rest}', alt=L[l]['other'][0], ld=ld, hero=True)
 home('en'); home('de')
 
 # ---------- planner ----------

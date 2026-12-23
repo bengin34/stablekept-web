@@ -3,91 +3,12 @@
   "title": "Stablekept: Horse Care Log and Cost Tracker",
   "desc": "See which horse needs the farrier, vet or vaccines at a glance, and what each one costs. A care and cost log for owners, in development.",
   "h1": "Care you can read from across the yard.",
-  "lede": "Every recurring job is a rail on your horse’s fence. When one is overdue, the rail is on the ground. Stablekept keeps the dates, the history and the bills for every horse you own.",
+  "lede": "Each job your horse needs is a rail on its fence. When one is overdue, the rail is on the ground. Stablekept keeps the dates, the history and the bills.",
   "cta": "Plan your horse’s care",
   "cta_href": "/horse-care-schedule/",
   "notify": "Tell me at launch",
   "mail_subject": "Tell me when Stablekept launches",
-  "demo": {
-   "down": "One rail down.",
-   "clear": "Clear round.",
-   "lift": "Mark farrier done",
-   "again": "Knock it down again",
-   "fresh": [
-    "Due in 6 weeks",
-    "",
-    "Due in 12 months",
-    "",
-    ""
-   ],
-   "items": [
-    {
-     "name": "Farrier",
-     "text": "4 days overdue",
-     "state": "down",
-     "frac": 0
-    },
-    {
-     "name": "Vet check",
-     "text": "Due in 7 months",
-     "state": "ok",
-     "frac": 0.6
-    },
-    {
-     "name": "Vaccination",
-     "text": "Due in 9 days",
-     "state": "soon",
-     "frac": 0.05
-    },
-    {
-     "name": "Dentist",
-     "text": "Due in 5 months",
-     "state": "ok",
-     "frac": 0.42
-    },
-    {
-     "name": "Egg count",
-     "text": "Due in 4 months",
-     "state": "ok",
-     "frac": 0.68
-    }
-   ]
-  },
-  "s1": "One look, then back to the horses",
-  "s1p": "Today shows every horse as a fence and lists only what needs you. Marking a job done takes two taps, also with gloves on.",
-  "s1r": [
-   [
-    "Your own intervals",
-    "Six weeks for one horse, eight for the other. You set them with your vet and farrier."
-   ],
-   [
-    "A history that travels",
-    "Share a care summary with a vet, a groom or a buyer as text or PDF."
-   ],
-   [
-    "Works without signal",
-    "Records live on your phone. No account needed."
-   ]
-  ],
-  "alt1": "Stablekept Today screen: three horses drawn as fences, one farrier visit overdue",
-  "s2": "Know what each horse costs",
-  "s2p": "The price of a visit goes into the books when you mark it done. Add board, feed and show fees once, and monthly costs repeat by themselves.",
-  "s2r": [
-   [
-    "By horse",
-    "See who is expensive this month, and compare with the last one."
-   ],
-   [
-    "By category",
-    "Board, vet, farrier, training, shows."
-   ],
-   [
-    "In your currency",
-    "Euro, dollar, pound and more."
-   ]
-  ],
-  "alt2": "Stablekept Costs screen with monthly total and cost per horse",
-  "s3": "Free tools and guides",
+  "s3": "Start before the app is out",
   "tools": [
    [
     "/horse-care-schedule/",
@@ -209,97 +130,220 @@
     ]
    ],
    "body": "<h2>How your total compares</h2><p>A 2023 survey of 1,231 US owners by Synchrony put basic yearly spending at about $8,600 for a horse kept at home, $11,800 for a recreational horse and $26,000 for a competition horse. With events and running costs the figures rose to $11,538, $16,460 and $36,851.</p><p>A University of Tennessee thesis with 2021 data found a lower average of $6,719 per animal. The studies asked different people and counted different things, so your own list is the better guide.</p><h2>Costs owners forget</h2><ul><li>Emergency vet calls outside working hours</li><li>Vet travel fees, split or not</li><li>Blankets, repairs and replacement tack</li><li>Transport, and board while you are away</li><li>Care in retirement</li></ul><p>To see when the next bills are due, use the <a href=\"/horse-care-schedule/\">care schedule planner</a>.</p><h2>Sources</h2><ul class=\"src\"><li><a href=\"https://thehorse.com/1124661/the-current-costs-of-horse-ownership/\">The Horse: The current costs of horse ownership</a>, reporting both studies</li><li><a href=\"https://extension.umn.edu/horse-health/caring-your-horses-hooves\">University of Minnesota Extension</a>, trimming intervals</li></ul>"
+  },
+  "demo": {
+   "base": "2026-12-22",
+   "items": [
+    {
+     "name": "Farrier",
+     "n": 6,
+     "unit": "w",
+     "ago": 46
+    },
+    {
+     "name": "Vaccination",
+     "n": 12,
+     "unit": "m",
+     "ago": 356
+    },
+    {
+     "name": "Dentist",
+     "n": 12,
+     "unit": "m",
+     "ago": 215
+    },
+    {
+     "name": "Vet check",
+     "n": 12,
+     "unit": "m",
+     "ago": 150
+    }
+   ],
+   "t": {
+    "over": "{d} days overdue",
+    "over1": "1 day overdue",
+    "today": "Due today",
+    "in1": "Due tomorrow",
+    "days": "Due in {d} days",
+    "weeks": "Due in {d} weeks",
+    "clear": "Clear round.",
+    "down1": "One rail down.",
+    "down": "{d} rails down.",
+    "soon1": "One rail rubbed.",
+    "soon": "{d} rails rubbed.",
+    "num": [
+     "",
+     "One",
+     "Two",
+     "Three",
+     "Four"
+    ],
+    "now": "Today",
+    "week": "1 week later",
+    "wks": "{d} weeks later",
+    "done": "Done"
+   },
+   "slide": "Let time pass",
+   "hint": "Tap Done and the rail goes back up.",
+   "jumpalt": "Horse and rider in mid-jump, black and white photograph from 1956",
+   "first": [
+    [
+     "down",
+     0,
+     "4 days overdue"
+    ],
+    [
+     "soon",
+     0.02,
+     "Due in 9 days"
+    ],
+    [
+     "ok",
+     0.41,
+     "Due in 21 weeks"
+    ],
+    [
+     "ok",
+     0.59,
+     "Due in 31 weeks"
+    ]
+   ],
+   "say": "One rail down."
+  },
+  "ring": {
+   "h": "In the ring, everyone sees a rail fall",
+   "alt": "Horse and rider clearing a white gate at an outdoor show, black and white photograph",
+   "cap": "Show jumping, 1956. This photo and the jump at the top: Anefo, via Wikimedia Commons, CC0.",
+   "rows": [
+    [
+     "ok",
+     "Level is in order",
+     "After a visit the rail is freshly painted. The paint wears off as the weeks pass."
+    ],
+    [
+     "soon",
+     "Tilted is due soon",
+     "One end has slipped out of its cup. Time to book."
+    ],
+    [
+     "down",
+     "On the ground is overdue",
+     "The cups are empty. You see it before you read a word."
+    ]
+   ]
+  },
+  "yard": {
+   "h": "Find the overdue horse",
+   "p": "Twelve invented horses on December 22, first as a list, then as fences. One visit was missed.",
+   "cols": [
+    "Horse",
+    "Farrier",
+    "Vaccination",
+    "Dentist",
+    "Vet check"
+   ],
+   "cap": "Next due dates",
+   "after": "It is Falada, the farrier, since December 18. The app draws every horse you own like this."
+  },
+  "done": {
+   "h": "Two taps and it is done",
+   "steps": [
+    [
+     "today",
+     "Tap Done",
+     "Today lists what needs you, most urgent first.",
+     "Stablekept Today screen: one rail down, farrier 4 days overdue"
+    ],
+    [
+     "done",
+     "Tap Log as done",
+     "Date and usual price are filled in. Change them or add a note.",
+     "Stablekept sheet for logging a farrier visit with date, cost and note"
+    ]
+   ],
+   "last": [
+    "The rail is back up",
+    "The next due date is set from your own interval."
+   ],
+   "fence": "Farrier back in order"
+  },
+  "cost": {
+   "h": "The bill comes in with the visit",
+   "p": "A price you log with a visit goes into Costs by itself. Board and other monthly costs repeat from the day you add them.",
+   "sum": "€4,292 in December, sample yard",
+   "bars": [
+    [
+     "Quintessa",
+     "€2,058",
+     2058,
+     "oxford"
+    ],
+    [
+     "Halcyon Days",
+     "€1,160",
+     1160,
+     "turf"
+    ],
+    [
+     "Oro Viejo",
+     "€860",
+     860,
+     "ochre"
+    ],
+    [
+     "Whole yard",
+     "€214",
+     214,
+     "slate"
+    ]
+   ],
+   "note": "Categories and a six-month view will be part of Pro."
+  },
+  "more": {
+   "h": "A record your vet can use",
+   "alt": "Stablekept horse page: Quintessa’s fence with six rails, farrier on the ground",
+   "rows": [
+    [
+     "Your intervals",
+     "Six weeks for one horse, eight for the other. You set them with your vet and farrier."
+    ],
+    [
+     "One timeline",
+     "Care, training, weight and notes for each horse, and you can edit any entry later."
+    ],
+    [
+     "Share it",
+     "Send a care summary to your vet, trainer or groom."
+    ],
+    [
+     "Works without signal",
+     "Your records are stored on your phone, so the app also works out in the field."
+    ],
+    [
+     "Keep a copy",
+     "Save a backup file whenever you like. Photos are not included."
+    ],
+    [
+     "Nothing to sign up for",
+     "No account, no ads and no analytics in the app."
+    ]
+   ]
+  },
+  "end": {
+   "h": "Hear when it is out",
+   "p": "Stablekept is in development for iPhone and Android. Write to us and we will tell you at launch."
   }
  },
  "de": {
   "title": "Stablekept: Pflege und Kosten deiner Pferde im Blick",
   "desc": "Sieh auf einen Blick, welches Pferd Hufschmied, Tierarzt oder Impfung braucht und was es kostet. Pflege- und Kostenbuch, in Entwicklung.",
-  "h1": "Alles im Lot? Ein Blick genügt.",
-  "lede": "Jede regelmäßige Pflege ist eine Stange am Hindernis deines Pferdes. Ist etwas überfällig, liegt die Stange am Boden. Stablekept merkt sich Termine, Verlauf und Rechnungen für jedes deiner Pferde.",
+  "h1": "Pflege, die du quer über den Hof erkennst.",
+  "lede": "Jede Pflegeaufgabe ist eine Stange am Hindernis deines Pferdes. Ist sie überfällig, liegt die Stange am Boden. Stablekept merkt sich Termine, Verlauf und Rechnungen.",
   "cta": "Pferdekosten berechnen",
   "cta_href": "/de/pferdekosten-rechner/",
   "notify": "Zum Start Bescheid geben",
   "mail_subject": "Bitte Bescheid geben, wenn Stablekept startet",
-  "demo": {
-   "down": "Eine Stange liegt.",
-   "clear": "Fehlerfrei.",
-   "lift": "Hufschmied erledigt",
-   "again": "Noch einmal abwerfen",
-   "fresh": [
-    "In 6 Wochen fällig",
-    "",
-    "In 6 Monaten fällig",
-    "",
-    ""
-   ],
-   "items": [
-    {
-     "name": "Hufschmied",
-     "text": "4 Tage überfällig",
-     "state": "down",
-     "frac": 0
-    },
-    {
-     "name": "Tierarzt",
-     "text": "In 7 Monaten fällig",
-     "state": "ok",
-     "frac": 0.6
-    },
-    {
-     "name": "Impfung",
-     "text": "In 9 Tagen fällig",
-     "state": "soon",
-     "frac": 0.05
-    },
-    {
-     "name": "Zähne",
-     "text": "In 5 Monaten fällig",
-     "state": "ok",
-     "frac": 0.42
-    },
-    {
-     "name": "Kotprobe",
-     "text": "In 2 Monaten fällig",
-     "state": "ok",
-     "frac": 0.68
-    }
-   ]
-  },
-  "s1": "Kurz schauen, zurück zum Pferd",
-  "s1p": "„Heute“ zeigt jedes Pferd als Hindernis und listet nur, was ansteht. Erledigt ist etwas mit zwei Fingertipps, auch mit Handschuhen.",
-  "s1r": [
-   [
-    "Deine eigenen Abstände",
-    "Sechs Wochen beim einen, acht beim anderen. Du legst sie mit Tierarzt und Hufschmied fest."
-   ],
-   [
-    "Ein Verlauf zum Weitergeben",
-    "Teile die Pflegeübersicht als Text oder PDF mit Tierarzt, Pfleger oder Käufer."
-   ],
-   [
-    "Ohne Empfang nutzbar",
-    "Die Daten liegen auf deinem Handy. Ein Konto brauchst du nicht."
-   ]
-  ],
-  "alt1": "Stablekept Startansicht (englisch): drei Pferde als Hindernisse, ein Hufschmiedtermin ist überfällig",
-  "s2": "Wissen, was jedes Pferd kostet",
-  "s2p": "Der Preis eines Termins landet in der Übersicht, sobald du ihn abhakst. Stallmiete und Futter trägst du einmal ein, monatliche Kosten laufen weiter.",
-  "s2r": [
-   [
-    "Pro Pferd",
-    "Sieh, wer diesen Monat teuer war, auch im Vergleich zum Vormonat."
-   ],
-   [
-    "Nach Kategorie",
-    "Stall, Tierarzt, Hufschmied, Training, Turnier."
-   ],
-   [
-    "In deiner Währung",
-    "Euro, Franken und weitere."
-   ]
-  ],
-  "alt2": "Stablekept Kostenansicht (englisch) mit Monatssumme und Kosten pro Pferd",
-  "s3": "Kostenlose Hilfen",
+  "s3": "Fang schon vor dem Start an",
   "tools": [
    [
     "/de/pferdekosten-rechner/",
@@ -412,6 +456,208 @@
     ]
    ],
    "body": "<h2>Was oft vergessen wird</h2><ul><li>Notdienst des Tierarztes nachts und am Wochenende</li><li>Anfahrtskosten, wenn sich niemand anschließt</li><li>Decken, Reparaturen und neue Ausrüstung</li><li>Transport und Betreuung im Urlaub</li><li>Die Jahre nach der aktiven Zeit</li></ul><h2>So rechnet der Rechner</h2><p>Monatliche Beträge werden mal zwölf genommen, Hufschmiedtermine ergeben sich aus 52 Wochen geteilt durch deinen Abstand. Unterricht und Ausrüstung zählen einmal für alle Pferde, alles andere pro Pferd. Deine Eingaben bleiben im Browser.</p>"
+  },
+  "demo": {
+   "base": "2026-12-22",
+   "items": [
+    {
+     "name": "Hufschmied",
+     "n": 6,
+     "unit": "w",
+     "ago": 46
+    },
+    {
+     "name": "Impfung",
+     "n": 6,
+     "unit": "m",
+     "ago": 173
+    },
+    {
+     "name": "Zahnkontrolle",
+     "n": 12,
+     "unit": "m",
+     "ago": 215
+    },
+    {
+     "name": "Tierarzt",
+     "n": 12,
+     "unit": "m",
+     "ago": 150
+    }
+   ],
+   "t": {
+    "over": "{d} Tage überfällig",
+    "over1": "1 Tag überfällig",
+    "today": "Heute fällig",
+    "in1": "Morgen fällig",
+    "days": "In {d} Tagen fällig",
+    "weeks": "In {d} Wochen fällig",
+    "clear": "Fehlerfrei.",
+    "down1": "Ein Abwurf.",
+    "down": "{d} Abwürfe.",
+    "soon1": "Eine Stange wackelt.",
+    "soon": "{d} Stangen wackeln.",
+    "num": [
+     "",
+     "Eine",
+     "Zwei",
+     "Drei",
+     "Vier"
+    ],
+    "now": "Heute",
+    "week": "1 Woche später",
+    "wks": "{d} Wochen später",
+    "done": "Erledigt"
+   },
+   "slide": "Zeit vergehen lassen",
+   "hint": "Tippe auf „Erledigt“, dann liegt die Stange wieder auf.",
+   "jumpalt": "Pferd und Reiterin im Sprung, Schwarz-Weiß-Foto von 1956",
+   "first": [
+    [
+     "down",
+     0,
+     "4 Tage überfällig"
+    ],
+    [
+     "soon",
+     0.06,
+     "In 11 Tagen fällig"
+    ],
+    [
+     "ok",
+     0.41,
+     "In 21 Wochen fällig"
+    ],
+    [
+     "ok",
+     0.59,
+     "In 31 Wochen fällig"
+    ]
+   ],
+   "say": "Ein Abwurf."
+  },
+  "ring": {
+   "h": "Im Parcours sieht jeder, wenn eine Stange fällt",
+   "alt": "Pferd und Reiter über einem weißen Gatter auf einem Turnierplatz, Schwarz-Weiß-Foto",
+   "cap": "Springreiten, 1956. Dieses Foto und der Sprung oben: Anefo, über Wikimedia Commons, CC0.",
+   "rows": [
+    [
+     "ok",
+     "Gerade heißt in Ordnung",
+     "Nach dem Termin ist die Stange frisch gestrichen. Mit den Wochen nutzt sich die Farbe ab."
+    ],
+    [
+     "soon",
+     "Schief heißt bald fällig",
+     "Ein Ende ist aus der Auflage gerutscht. Zeit für einen Termin."
+    ],
+    [
+     "down",
+     "Am Boden heißt überfällig",
+     "Die Auflagen sind leer. Das siehst du, bevor du ein Wort liest."
+    ]
+   ]
+  },
+  "yard": {
+   "h": "Finde das überfällige Pferd",
+   "p": "Zwölf erfundene Pferde am 22. Dezember, erst als Liste, dann als Hindernisse. Ein Termin wurde verpasst.",
+   "cols": [
+    "Pferd",
+    "Hufschmied",
+    "Impfung",
+    "Zähne",
+    "Tierarzt"
+   ],
+   "cap": "Nächste Termine",
+   "after": "Es ist Falada, der Hufschmied, seit dem 18. Dezember. So zeichnet die App jedes deiner Pferde."
+  },
+  "done": {
+   "h": "Zweimal tippen, erledigt",
+   "steps": [
+    [
+     "today",
+     "„Erledigt“ antippen",
+     "„Heute“ zeigt, was ansteht, das Dringendste zuerst.",
+     "Stablekept Startansicht (englisch): ein Abwurf, Hufschmied 4 Tage überfällig"
+    ],
+    [
+     "done",
+     "Termin eintragen",
+     "Datum und üblicher Preis stehen schon da. Ändere sie oder ergänze eine Notiz.",
+     "Stablekept Eingabe für einen Hufschmiedtermin (englisch) mit Datum, Kosten und Notiz"
+    ]
+   ],
+   "last": [
+    "Die Stange liegt wieder auf",
+    "Der nächste Termin folgt aus deinem eigenen Abstand."
+   ],
+   "fence": "Hufschmied wieder in Ordnung"
+  },
+  "cost": {
+   "h": "Die Rechnung kommt mit dem Termin",
+   "p": "Der Preis, den du beim Termin einträgst, landet von selbst in den Kosten. Stallmiete und andere Monatskosten wiederholen sich ab dem Tag, an dem du sie anlegst.",
+   "sum": "4.292 € im Dezember, Beispielstall",
+   "bars": [
+    [
+     "Quintessa",
+     "2.058 €",
+     2058,
+     "oxford"
+    ],
+    [
+     "Halcyon Days",
+     "1.160 €",
+     1160,
+     "turf"
+    ],
+    [
+     "Oro Viejo",
+     "860 €",
+     860,
+     "ochre"
+    ],
+    [
+     "Ganzer Stall",
+     "214 €",
+     214,
+     "slate"
+    ]
+   ],
+   "note": "Kategorien und die Sechs-Monats-Ansicht werden Teil von Pro."
+  },
+  "more": {
+   "h": "Ein Verlauf, der dem Tierarzt hilft",
+   "alt": "Stablekept Pferdeseite (englisch): Quintessas Hindernis mit sechs Stangen, der Hufschmied liegt am Boden",
+   "rows": [
+    [
+     "Deine Abstände",
+     "Sechs Wochen beim einen Pferd, acht beim anderen. Du legst sie mit Tierarzt und Hufschmied fest."
+    ],
+    [
+     "Ein Verlauf",
+     "Pflege, Training, Gewicht und Notizen für jedes Pferd. Jeden Eintrag kannst du später ändern."
+    ],
+    [
+     "Weitergeben",
+     "Schick die Pflegeübersicht an Tierarzt, Trainer oder Pfleger."
+    ],
+    [
+     "Ohne Empfang nutzbar",
+     "Deine Daten liegen auf deinem Handy, also geht es auch draußen auf der Koppel."
+    ],
+    [
+     "Sicherung",
+     "Speichere jederzeit eine Sicherungsdatei. Fotos sind nicht enthalten."
+    ],
+    [
+     "Keine Anmeldung",
+     "Kein Konto, keine Werbung und keine Analyse in der App."
+    ]
+   ]
+  },
+  "end": {
+   "h": "Erfahre, wann es losgeht",
+   "p": "Stablekept ist in Entwicklung, für iPhone und Android. Schreib uns, dann sagen wir dir zum Start Bescheid."
   }
  }
 }
