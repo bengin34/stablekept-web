@@ -8,8 +8,8 @@ e = html.escape
 pages = []
 
 L = {
- 'en': dict(home='/', nav=[('/horse-care-schedule/','Care planner'),('/horse-cost-calculator/','Cost calculator'),('/guides/','Guides')], skip='Skip to content', other=('/de/','Deutsch','de'), foot='Horse care and cost log, in development for iPhone and Android.', privacy='Privacy', contact='Contact', guides='/guides/', gname='Guides', src='Sources', upd='Last checked', note='General information, not veterinary advice. Your vet and farrier know your horse.'),
- 'de': dict(home='/de/', nav=[('/de/pferdekosten-rechner/','Kostenrechner'),('/de/ratgeber/','Ratgeber')], skip='Zum Inhalt', other=('/','English','en'), foot='Pflege- und Kostenbuch für Pferde, in Entwicklung für iPhone und Android.', privacy='Datenschutz (EN)', contact='Kontakt', guides='/de/ratgeber/', gname='Ratgeber', src='Quellen', upd='Zuletzt geprüft', note='Allgemeine Informationen, kein tierärztlicher Rat. Tierarzt und Hufschmied kennen dein Pferd.'),
+ 'en': dict(home='/', nav=[('/horse-care-schedule/','Care planner'),('/horse-cost-calculator/','Cost calculator'),('/guides/','Guides')], skip='Skip to content', other=('/de/','Deutsch','de'), foot='Horse care and cost log, in development for iPhone and Android.', privacy='Privacy', contact='Contact', support='/support/', sname='Support', guides='/guides/', gname='Guides', src='Sources', upd='Last checked', note='General information, not veterinary advice. Your vet and farrier know your horse.'),
+ 'de': dict(home='/de/', nav=[('/de/pferdekosten-rechner/','Kostenrechner'),('/de/ratgeber/','Ratgeber')], skip='Zum Inhalt', other=('/','English','en'), foot='Pflege- und Kostenbuch für Pferde, in Entwicklung für iPhone und Android.', privacy='Datenschutz (EN)', contact='Kontakt', support='/de/support/', sname='Hilfe', guides='/de/ratgeber/', gname='Ratgeber', src='Quellen', upd='Zuletzt geprüft', note='Allgemeine Informationen, kein tierärztlicher Rat. Tierarzt und Hufschmied kennen dein Pferd.'),
 }
 
 def top(l, hero=False, alt=None):
@@ -33,7 +33,7 @@ def page(path, l, title, desc, body, alt=None, ld=None, hero=False, noindex=Fals
 <link rel="preload" href="/assets/fonts/sofia-cond-800.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css">{lds}</head>
 <body><a class="skip" href="#main">{x['skip']}</a>
 {main}
-<footer><div class="w"><a class="brand" href="{x['home']}">Stablekept</a><span>{x['foot']}</span><a href="/privacy/">{x['privacy']}</a><a href="/impressum/">Impressum</a><a href="mailto:{MAIL}">{x['contact']}</a></div></footer>
+<footer><div class="w"><a class="brand" href="{x['home']}">Stablekept</a><span>{x['foot']}</span><a href="{x['support']}">{x['sname']}</a><a href="/privacy/">{x['privacy']}</a><a href="/impressum/">Impressum</a><a href="mailto:{MAIL}">{x['contact']}</a></div></footer>
 <script src="/assets/js/site.js" defer></script></body></html>
 '''
     out = R / (path.strip('/') or '.') / 'index.html' if path.endswith('/') else R / path.strip('/')
@@ -49,7 +49,7 @@ def guides(l):
         m['body'] = body; out.append(m)
     return out
 
-for d in ['guides', 'de', 'horse-care-schedule', 'horse-cost-calculator', 'privacy', 'impressum']: shutil.rmtree(R / d, ignore_errors=True)
+for d in ['guides', 'de', 'horse-care-schedule', 'horse-cost-calculator', 'privacy', 'impressum', 'support']: shutil.rmtree(R / d, ignore_errors=True)
 G = {l: guides(l) for l in L}
 for l in L:
     for m in G[l]:
@@ -110,6 +110,13 @@ for l in L:
         ld = [{'@context':'https://schema.org','@type':'Article','headline':m['h1'],'description':m['description'],'dateModified':m['updated'],'inLanguage':l,'mainEntityOfPage':URL+p,'image':URL+'/assets/img/og.png','author':{'@type':'Organization','name':'Stablekept','url':URL+'/'},'publisher':{'@type':'Organization','name':'Stablekept'}},
               {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':x['gname'],'item':URL+base},{'@type':'ListItem','position':2,'name':m['h1'],'item':URL+p}]}]
         page(p, l, m['title'], m['description'], f'<article class="w doc"><p class="crumb"><a href="{base}">{x["gname"]}</a></p><h1>{e(m["h1"])}</h1><p class="lede">{e(m["short"])}</p>{m["body"]}<h2>{x["src"]}</h2><ul class="src">{src}</ul><p class="src">{x["upd"]}: {m["updated"]}. {x["note"]}</p></article>', alt=alt, ld=ld, updated=m['updated'])
+
+# ---------- support (App Store support URL; button names must match the app's src/i18n) ----------
+S = json.loads((R / 'content/support.json').read_text())
+for l in L:
+    c = S[l]; mail = f'<a href="mailto:{MAIL}">{MAIL}</a>'
+    body = ''.join(f'<h2>{e(h)}</h2>' + ''.join(f'<p>{t}</p>' for t in ps) for h, ps in c['sections'])
+    page(L[l]['support'], l, c['title'], c['desc'], f'<div class="w doc"><h1>{e(c["h1"])}</h1><p class="lede">{e(c["lede"])}</p><p><a class="btn" href="mailto:{MAIL}?subject=Stablekept%20Support">{e(c["cta"])}</a></p><p>{mail}</p>{body}</div>', alt=L[{'en': 'de', 'de': 'en'}[l]]['support'])
 
 # ---------- legal ----------
 page('/privacy/', 'en', 'Privacy Policy | Stablekept', 'What this website does with your data: no cookies, no analytics, no account. Planner entries stay in your browser.', f'''<div class="w doc"><h1>Privacy</h1><p class="lede">This page covers the website stablekept.com. The app gets its own policy before it is released.</p>
