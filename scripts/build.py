@@ -4,14 +4,19 @@ import json, re, shutil, html
 from datetime import date, timedelta
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
-URL = 'https://stablekept.com'; MAIL = 'support@stablekept.com'; TODAY = '2026-12-22'
+URL = 'https://stablekept.com'; MAIL = 'support@stablekept.com'; APP = 'https://apps.apple.com/app/id6850884285'; TODAY = '2026-12-22'
 e = html.escape
 pages = []
 
 L = {
- 'en': dict(home='/', nav=[('/horse-care-schedule/','Care planner'),('/horse-cost-calculator/','Cost calculator'),('/guides/','Guides')], skip='Skip to content', other=('/de/','Deutsch','de'), foot='Horse care and cost log, in development for iPhone and Android.', privacy='Privacy', contact='Contact', support='/support/', sname='Support', guides='/guides/', gname='Guides', src='Sources', upd='Last checked', note='General information, not veterinary advice. Your vet and farrier know your horse.'),
- 'de': dict(home='/de/', nav=[('/de/pferdekosten-rechner/','Kostenrechner'),('/de/ratgeber/','Ratgeber')], skip='Zum Inhalt', other=('/','English','en'), foot='Pflege- und Kostenbuch für Pferde, in Entwicklung für iPhone und Android.', privacy='Datenschutz (EN)', contact='Kontakt', support='/de/support/', sname='Hilfe', guides='/de/ratgeber/', gname='Ratgeber', src='Quellen', upd='Zuletzt geprüft', note='Allgemeine Informationen, kein tierärztlicher Rat. Tierarzt und Hufschmied kennen dein Pferd.'),
+ 'en': dict(home='/', nav=[('/horse-care-schedule/','Care planner'),('/horse-cost-calculator/','Cost calculator'),('/horse-flu-vaccination-checker/','Flu jab checker'),('/guides/','Guides')], skip='Skip to content', other=('/de/','Deutsch','de'), foot='Horse care and cost log for iPhone.', privacy='Privacy', contact='Contact', support='/support/', sname='Support', guides='/guides/', gname='Guides', src='Sources', upd='Last checked', note='General information, not veterinary advice. Your vet and farrier know your horse.'),
+ 'de': dict(home='/de/', nav=[('/de/pferdekosten-rechner/','Kostenrechner'),('/de/influenza-impfung-turnier-rechner/','Impfrechner'),('/de/ratgeber/','Ratgeber')], skip='Zum Inhalt', other=('/','English','en'), foot='Pflege- und Kostenbuch für Pferde auf dem iPhone.', privacy='Datenschutz (EN)', contact='Kontakt', support='/de/support/', sname='Hilfe', guides='/de/ratgeber/', gname='Ratgeber', src='Quellen', upd='Zuletzt geprüft', note='Allgemeine Informationen, kein tierärztlicher Rat. Tierarzt und Hufschmied kennen dein Pferd.'),
 }
+
+C = json.loads((R / 'content/checker.json').read_text())
+for k, skip, contact in [('fr', 'Aller au contenu', 'Contact'), ('nl', 'Naar de inhoud', 'Contact'), ('sv', 'Till innehållet', 'Kontakt'), ('es', 'Ir al contenido', 'Contacto'), ('it', 'Vai al contenuto', 'Contatto'), ('tr', 'İçeriğe geç', 'İletişim')]:
+    L[k] = {**L['en'], 'nav': [], 'skip': skip, 'contact': contact, 'foot': C[k]['foot'], 'other': ('/horse-flu-vaccination-checker/', 'English', 'en'), 'sname': 'Support (EN)', 'privacy': 'Privacy (EN)'}
+FULL = ['en', 'de']  # languages with a whole site; the others only have the flu jab checker
 
 def top(l, hero=False, alt=None):
     x = L[l]; nav = ''.join(f'<a href="{h}">{t}</a>' for h, t in x['nav'])
@@ -21,14 +26,14 @@ def top(l, hero=False, alt=None):
 def page(path, l, title, desc, body, alt=None, ld=None, hero=False, noindex=False, updated=TODAY):
     x = L[l]; links = ''
     if alt:
-        pair = {l: path, ('de' if l == 'en' else 'en'): alt}
+        pair = alt if isinstance(alt, dict) else {l: path, ('de' if l == 'en' else 'en'): alt}
         links = ''.join(f'<link rel="alternate" hreflang="{k}" href="{URL}{v}">' for k, v in sorted(pair.items())) + f'<link rel="alternate" hreflang="x-default" href="{URL}{pair["en"]}">'
-    head = top(l, hero, alt)
+    head = top(l, hero, alt.get(L[l]['other'][2]) if isinstance(alt, dict) else alt)
     lds = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>' if ld else ''
     doc = f'''<!doctype html>
 <html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{'<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{URL}{path}">'}{links}
-<meta property="og:type" content="website"><meta property="og:site_name" content="Stablekept"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{URL}{path}"><meta property="og:image" content="{URL}/assets/img/og.png"><meta property="og:locale" content="{'de_DE' if l=='de' else 'en_US'}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Stablekept"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{URL}{path}"><meta property="og:image" content="{URL}/assets/img/og.png"><meta property="og:locale" content="{dict(en='en_US', de='de_DE', fr='fr_FR', nl='nl_NL', sv='sv_SE', es='es_ES', it='it_IT', tr='tr_TR')[l]}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{'#17402f' if hero else '#f1f3ee'}"><link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/sofia-cond-800.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css">{lds}</head>
 <body{' class="home"' if hero else ''}><a class="skip" href="#main">{x['skip']}</a>
@@ -49,9 +54,9 @@ def guides(l):
         m['body'] = body; out.append(m)
     return out
 
-for d in ['guides', 'de', 'horse-care-schedule', 'horse-cost-calculator', 'privacy', 'impressum', 'support']: shutil.rmtree(R / d, ignore_errors=True)
-G = {l: guides(l) for l in L}
-for l in L:
+for d in ['fr', 'nl', 'sv', 'es', 'it', 'tr', 'horse-flu-vaccination-checker', 'guides', 'de', 'horse-care-schedule', 'horse-cost-calculator', 'privacy', 'impressum', 'support']: shutil.rmtree(R / d, ignore_errors=True)
+G = {l: guides(l) for l in FULL}
+for l in FULL:
     for m in G[l]:
         for h in held: m['body'] = re.sub(rf'<a href="{re.escape(h)}">(.*?)</a>', r'\1', m['body'], flags=re.S)
     if not G[l]: L[l]['nav'] = [n for n in L[l]['nav'] if n[0] != L[l]['guides']]  # hide the hub until guides exist
@@ -76,11 +81,11 @@ def mini(states, color):  # one small fence; states = [(state, painted part)]
     return f'<span class="mf" style="--n:{n}" aria-hidden="true">{out}</span>'
 
 def home(l):
-    c = H[l]; g = G[l][:6]; d = c['demo']; t = d['t']; mail = f"mailto:{MAIL}?subject={c['mail_subject'].replace(' ', '%20')}"
+    c = H[l]; g = G[l][:6]; d = c['demo']; t = d['t']
     img = lambda n, w, h, sizes, a, small=390, big=780, x='loading="lazy"': f'<img src="/assets/img/{n}-{small}.webp" srcset="/assets/img/{n}-{small}.webp {small}w,/assets/img/{n}-{big}.webp {big}w" sizes="{sizes}" width="{w}" height="{h}" {x} alt="{e(a)}">'
     # first state of the live fence without script; site.js redraws it, selftest.mjs checks both agree
     rails = ''.join(f'<li class="{s}" style="--i:{i}"><div class="lab"><b>{e(it["name"])}</b><span>{e(tx)}</span><button type="button" hidden aria-label="{e(it["name"])}: {e(t["done"])}">{e(t["done"])}</button></div>{pole(s, f, "oxford", ";--k:" + str(len(d["items"]) - i))}</li>' for i, (it, (s, f, tx)) in enumerate(zip(d['items'], d['first'])))
-    hero = f'''<div class="w h"><div class="ht"><h1>{e(c['h1'])}</h1><p class="lede">{e(c['lede'])}</p><div class="row"><a class="btn" href="{c['cta_href']}">{e(c['cta'])}</a><a class="btn line" href="{mail}">{e(c['notify'])}</a></div></div>
+    hero = f'''<div class="w h"><div class="ht"><h1>{e(c['h1'])}</h1><p class="lede">{e(c['lede'])}</p><div class="row"><a class="btn" href="{APP}">{e(c['notify'])}</a><a class="btn line" href="{c['cta_href']}">{e(c['cta'])}</a></div></div>
 {img('jump', 1500, 1058, '(max-width:860px) 92vw, 640px', d['jumpalt'], 760, 1500, 'class="jump" fetchpriority="high"')}
 <div class="run" id="demo" data-t="{e(json.dumps({k: d[k] for k in ('base', 'items', 't')}, ensure_ascii=False))}" style="--n:{len(d['items'])}"><ul>{rails}</ul></div>
 <div class="time"><p class="say" id="say" role="status">{e(d['say'])}</p><p class="hint" id="hint" hidden>{e(d['hint'])}</p><div class="sl" hidden><label for="wk">{e(d['slide'])}</label><input type="range" id="wk" min="0" max="26" value="0"><output for="wk" id="wko">{e(t['now'])}</output></div></div></div>'''
@@ -101,7 +106,7 @@ def home(l):
 <section class="more"><div class="w"><div class="ph">{img('horse', 390, 844, '(max-width:860px) 80vw, 440px', mo['alt'])}</div><div><h2>{e(mo['h'])}</h2><dl>{more}</dl></div></div></section>
 <section class="tools"><div class="w"><h2>{e(c['s3'])}</h2><ul>{tools}</ul></div></section>
 <section class="faq"><div class="w"><h2>{e(c['s4'])}</h2><div>{faq}</div></div></section>
-<section class="end"><div class="w"><div><h2>{e(en['h'])}</h2><p class="lede">{e(en['p'])}</p><a class="btn" href="{mail}">{e(c['notify'])}</a></div>{mini([("ok", 1)] * 4, "oxford")}</div></section>'''
+<section class="end"><div class="w"><div><h2>{e(en['h'])}</h2><p class="lede">{e(en['p'])}</p><a class="btn" href="{APP}">{e(c['notify'])}</a></div>{mini([("ok", 1)] * 4, "oxford")}</div></section>'''
     ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Stablekept', 'url': URL + L[l]['home'], 'inLanguage': l}, {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Stablekept', 'url': URL + '/', 'logo': URL + '/assets/img/icon-512.png'}]
     page(L[l]['home'], l, c['title'], c['desc'], f'<section class="hero">{hero}</section>{rest}', alt=L[l]['other'][0], ld=ld, hero=True)
 home('en'); home('de')
@@ -118,7 +123,7 @@ page('/horse-care-schedule/', 'en', 'Horse Care Schedule Planner: Free, With Cal
 <tr><td>Fecal egg count</td><td>Once or twice a year, then deworm by result</td><td><a href="https://aaep.org/guidelines-resources/internal-parasite-control-guidelines/">AAEP parasite guidelines</a></td></tr>
 <tr><td>Dental and vet check</td><td>Together at an annual exam</td><td><a href="https://extension.umn.edu/horse-ownership/caring-horses-budget">University of Minnesota Extension</a></td></tr></table></div>
 <p>These are starting points for healthy adult horses. Foals, broodmares, seniors and horses that travel to shows often need a different plan. Vaccination rules also differ by country and competition body. {L['en']['note']}</p>
-<h2>From a plan to a record</h2><p>A schedule tells you what is next. A record tells the next vet what already happened. Stablekept, the app we are building, keeps both for every horse and adds up what each visit cost.</p></div>''',
+<h2>From a plan to a record</h2><p>A schedule tells you what is next. A record tells the next vet what already happened. <a href="{APP}">Stablekept for iPhone</a> keeps both for every horse and adds up what each visit cost.</p></div>''',
  ld={'@context':'https://schema.org','@type':'WebApplication','name':'Horse care schedule planner','url':URL+'/horse-care-schedule/','applicationCategory':'LifestyleApplication','operatingSystem':'Any','offers':{'@type':'Offer','price':'0','priceCurrency':'USD'}})
 
 # ---------- calculator ----------
@@ -130,8 +135,24 @@ def calc(l, path, alt):
 <div class="res"><p style="margin:0">{e(c['year'])}</p><p class="big" id="tot" aria-live="polite"></p><p id="mon" style="color:var(--ink2);margin-top:8px"></p><div id="bars"></div></div></div>{c['body']}</div>''', alt=alt, ld={'@context':'https://schema.org','@type':'WebApplication','name':c['h1'],'url':URL+path,'applicationCategory':'FinanceApplication','operatingSystem':'Any','inLanguage':l,'offers':{'@type':'Offer','price':'0','priceCurrency':c['cur']}})
 calc('en', '/horse-cost-calculator/', '/de/pferdekosten-rechner/'); calc('de', '/de/pferdekosten-rechner/', '/horse-cost-calculator/')
 
+# ---------- flu vaccination checker (FN and FEI rules; sources and dates in content/checker.json) ----------
+SRC = {'fn': 'https://www.pferdezucht-rheinland.de/images/pdf/Durchfuehrungsbestimmungen_zur_Impfpflicht_LPO_2024-1.pdf', 'fei': 'https://inside.fei.org/sites/default/files/FEI%20Rules/2027%20Veterinary%20Regulations%20-%20clean_0.pdf'}
+for l, c in C.items():
+    a = c['app']; d = lambda x, y: c['days'].replace('{a}', str(x)).replace('{b}', str(y))
+    t = {**{k: a[k] for k in ('ok', 'early', 'late', 'first', 'book', 'bookOn', 'again', 'tooLate', 'lapsed', 'short')}, 'empty': c['empty'], 'future': c['future']}
+    opt = lambda o, sel: ''.join(f'<option value="{k}"{" selected" if k == sel else ""}>{e(v)}</option>' for k, v in o.items())
+    row = lambda *x: f'<tr><th scope="row">{e(x[0])}</th><td>{e(x[1])}</td><td>{e(x[2])}</td></tr>'
+    langs = ' '.join(f'<a href="{o["path"]}" hreflang="{k}" lang="{k}">{o["name"]}</a>' for k, o in C.items() if k != l)
+    page(c['path'], l, c['title'], c['desc'], f'''<div class="w doc"><h1>{e(c['h1'])}</h1><p class="lede">{e(c['lede'])}</p>
+<div class="tool" id="flu" data-t="{e(json.dumps(t, ensure_ascii=False))}"><div><div class="f c" style="border-top:0"><label for="fr">{e(c['rule'])}</label><select id="fr">{opt(a['rules'], 'fn' if l == 'de' else 'fei')}</select></div><div class="f c"><label for="fl">{e(c['last'])}</label><input id="fl" type="date"></div><div class="f c"><label for="fj">{e(a['stepq'])}</label><select id="fj">{opt(a['steps'], '3')}</select></div><div class="f c"><label for="fs">{e(a['date'])}</label><input id="fs" type="date"></div><p class="src" style="margin-top:14px">{e(c['private'])}</p></div>
+<div class="res"><div class="mf" aria-hidden="true"><i class="pole ok" id="fp" style="--c:var(--oxford);--f:100%"></i></div><div aria-live="polite"><p class="say" id="fsay" style="margin-top:22px"></p><div id="fout" style="margin-top:14px"></div></div></div></div>
+<h2>{e(c['h2'])}</h2><div class="scroll"><table><tr>{''.join(f'<th scope="col">{e(x)}</th>' for x in c['cols'])}</tr>{row(c['second'], d(21, 60), d(28, 70))}{row(c['third'], c['t_fei'], c['six'])}{row(c['later'], c['l_fei'], c['six'])}{row(c['start'], c['s_fei'], c['s_fn'])}</table></div><p>{e(c['note'])}</p>
+<h2>{e(c['ah'])}</h2><p>{e(c['ap'])}</p><p><a class="btn" href="{APP}">{e(c['ab'])}</a></p>
+<h2>{e(c['src'])}</h2><ul class="src"><li><a href="{SRC['fei']}">{e(a['src']['fei'])}</a></li><li><a href="{SRC['fn']}">{e(a['src']['fn'])}</a></li></ul><p class="src langs">{langs}</p></div>''',
+     alt={k: o['path'] for k, o in C.items()}, updated='2026-12-25', ld={'@context':'https://schema.org','@type':'WebApplication','name':c['h1'],'url':URL+c['path'],'applicationCategory':'SportsApplication','operatingSystem':'Any','inLanguage':l,'offers':{'@type':'Offer','price':'0','priceCurrency':'EUR'}})
+
 # ---------- guides ----------
-for l in L:
+for l in FULL:
     x = L[l]; base = x['guides']; o = 'de' if l == 'en' else 'en'; have = {m['slug'] for m in G[o]}
     items = ''.join(f'<li><a href="{base}{m["slug"]}/"><b>{e(m["h1"])}</b><span>{e(m["short"])}</span><span class="go" aria-hidden="true">→</span></a></li>' for m in G[l])
     if G[l]: page(base, l, H[l]['gt'], H[l]['gd'], f'<div class="w doc"><h1>{e(H[l]["gh"])}</h1><p class="lede">{e(H[l]["gd"])}</p><ul class="links">{items}</ul></div>', alt=L[o]['guides'] if G[o] else None)
@@ -144,7 +165,7 @@ for l in L:
 
 # ---------- support (App Store support URL; button names must match the app's src/i18n) ----------
 S = json.loads((R / 'content/support.json').read_text())
-for l in L:
+for l in FULL:
     c = S[l]; mail = f'<a href="mailto:{MAIL}">{MAIL}</a>'
     body = ''.join(f'<h2>{e(h)}</h2>' + ''.join(f'<p>{t}</p>' for t in ps) for h, ps in c['sections'])
     page(L[l]['support'], l, c['title'], c['desc'], f'<div class="w doc"><h1>{e(c["h1"])}</h1><p class="lede">{e(c["lede"])}</p><p><a class="btn" href="mailto:{MAIL}?subject=Stablekept%20Support">{e(c["cta"])}</a></p><p>{mail}</p>{body}</div>', alt=L[{'en': 'de', 'de': 'en'}[l]]['support'])
@@ -153,10 +174,10 @@ for l in L:
 page('/privacy/', 'en', 'Privacy Policy | Stablekept', 'What this website does with your data: no cookies, no analytics, no account. Planner entries stay in your browser.', f'''<div class="w doc"><h1>Privacy</h1><p class="lede">This page covers the website stablekept.com. The app gets its own policy before it is released.</p>
 <h2>Controller</h2><p>Mendi Tekstilwaren, Dilara Demir Caglar, Fauststrasse 44a, 81827 München, Germany. <a href="mailto:{MAIL}">{MAIL}</a></p>
 <h2>What we collect</h2><p>This site sets no cookies, runs no analytics and loads no third-party fonts or scripts. There is no account and no form.</p>
-<h2>Planner and calculator</h2><p>Both run entirely in your browser. The planner saves your entries in your browser's local storage so they are there next time. They are never sent to us. Clear the site data in your browser to remove them.</p>
+<h2>Planner, calculator and flu jab checker</h2><p>All of them run entirely in your browser. The planner saves your entries in your browser's local storage so they are there next time. They are never sent to us. Clear the site data in your browser to remove them.</p>
 <h2>Hosting</h2><p>The site is hosted on GitHub Pages (GitHub, Inc., USA). GitHub processes technical access data such as your IP address to deliver the pages and keep the service secure. Legal basis: legitimate interest, Art. 6(1)(f) GDPR. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
 <h2>Email</h2><p>If you write to us, we use your message and address to answer you and delete them when they are no longer needed.</p>
-<h2>Your rights</h2><p>You can ask for access, correction, deletion or restriction, object to processing, and complain to a data protection authority.</p><p class="src">Last updated: 22 December 2026</p></div>''')
+<h2>Your rights</h2><p>You can ask for access, correction, deletion or restriction, object to processing, and complain to a data protection authority.</p><p class="src">Last updated: 25 December 2026</p></div>''')
 page('/impressum/', 'de', 'Impressum | Stablekept', 'Anbieterkennzeichnung nach § 5 DDG für stablekept.com.', f'''<div class="w doc"><h1>Impressum</h1><p class="lede">Angaben gemäß § 5 DDG</p><p>Mendi Tekstilwaren<br>Dilara Demir Caglar<br>Fauststrasse 44a<br>81827 München<br>Deutschland</p><h2>Kontakt</h2><p>E-Mail: <a href="mailto:{MAIL}">{MAIL}</a><br>Telefon: +49 176 41590534</p><h2>Verantwortlich für den Inhalt</h2><p>Dilara Demir Caglar, Anschrift wie oben.</p><h2>Verbraucherstreitbeilegung</h2><p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p></div>''')
 page('/404.html', 'en', 'Page not found | Stablekept', 'This page does not exist.', '<div class="w doc"><h1>Refusal at this fence.</h1><p class="lede">That page does not exist.</p><p><a class="btn" href="/">Back to the start</a></p></div>', noindex=True)
 
