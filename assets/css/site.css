@@ -171,3 +171,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}footer .b
 .done ol{gap:56px}.done .ph{height:auto;aspect-ratio:390/625}.done .up .ph{height:360px;aspect-ratio:auto}.done .mf{--p:54px;--h:22px;border-width:10px}.done .mf .pole{top:calc(var(--i)*var(--p) + 24px)}}
 /* parts rise once when they enter; only with script and without reduced motion */
 .wait{opacity:0;transform:translateY(24px)}.rise{transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+/* flu jab checker */
+#flu .mf{height:84px;border-width:9px}#flu .mf .pole{--h:22px;height:22px;top:14px;left:6px;right:6px}#flu .mf .pole.down{top:60px}#flu .f.c{grid-template-columns:minmax(0,1fr) 172px}
+.doc tbody th[scope=row],.doc tr th[scope=row]{border-bottom:1px solid var(--line)}
+.langs{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:24px}.langs a{padding-block:10px}

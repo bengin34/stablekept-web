@@ -1,0 +1,538 @@
+{
+ "en": {
+  "path": "/horse-flu-vaccination-checker/",
+  "name": "English",
+  "title": "Horse Flu Vaccination Checker for Shows (FEI and FN)",
+  "desc": "Enter the last flu jab and the show date. See if your horse may start under the FEI or FN rule, and on which days the vet should come. Free, no account.",
+  "h1": "Is the flu jab valid for your show?",
+  "lede": "Enter the last jab and the first day of the show. The answer follows the FEI or the German FN rule.",
+  "rule": "Rule",
+  "last": "Date of the last flu jab",
+  "empty": "Fill in both dates.",
+  "future": "The jab cannot be later than today, and the show cannot be in the past.",
+  "h2": "The rules in short",
+  "cols": [
+   "Jab",
+   "FEI",
+   "FN"
+  ],
+  "second": "Second jab",
+  "third": "Third jab",
+  "later": "Every later jab",
+  "start": "Earliest start",
+  "days": "{a} to {b} days after the first",
+  "t_fei": "120 days to 6 months + 21 days after the second",
+  "six": "At most 6 months + 21 days after the one before",
+  "l_fei": "At most 12 months apart, and within 6 months + 21 days before the show",
+  "s_fei": "Day 8 after the jab",
+  "s_fn": "When 14 days have passed after the second jab, 7 days after a later one",
+  "note": "We count waiting times as full days, the cautious reading. The FEI figures are for first courses started since 2024 and apply from 1 January 2027. The checker looks at one jab only: the whole history in the passport must be complete. The passport and the show vet decide, so ask your federation before you travel.",
+  "ah": "The same check for your whole yard",
+  "ap": "Stablekept for iPhone keeps every jab, farrier visit and check of your horse, and shows before each show what will be overdue on the day.",
+  "ab": "Stablekept on the App Store",
+  "src": "Sources",
+  "foot": "Horse care and cost log for iPhone.",
+  "private": "Nothing you enter leaves this page or is saved.",
+  "app": {
+   "ok": "Valid on that day. Last jab {last}, good until {until}.",
+   "early": "Too fresh. The horse may start from {from}.",
+   "late": "The last jab only counts until {until}.",
+   "first": "One jab is not enough. The second one comes first.",
+   "book": "Book the vet between {from} and {to}.",
+   "bookOn": "Only {from} still works for the vet.",
+   "again": "That jab alone will not last until this show. Plan one more after it.",
+   "tooLate": "No vaccination date fits this show any more. Talk to your vet and the organiser.",
+   "lapsed": "The interval between jabs has already run out. Ask your vet whether the first course has to start again.",
+   "short": {
+    "ok": "Valid on the day",
+    "early": "Too fresh",
+    "late": "Runs out before the show",
+    "first": "Second jab missing"
+   },
+   "stepq": "The last jab was the",
+   "steps": {
+    "1": "First",
+    "2": "Second",
+    "3": "Third or later"
+   },
+   "rules": {
+    "fn": "FN (Germany)",
+    "fei": "FEI"
+   },
+   "date": "First day at the showground",
+   "src": {
+    "fn": "FN leaflet to LPO 2024, § 66 (April 2024)",
+    "fei": "FEI Veterinary Regulations 2027, article 1003"
+   }
+  }
+ },
+ "de": {
+  "path": "/de/influenza-impfung-turnier-rechner/",
+  "name": "Deutsch",
+  "title": "Influenza-Impfung fürs Turnier: Rechner nach FN und FEI",
+  "desc": "Letzte Impfung und Turniertag eingeben. Der Rechner zeigt, ob dein Pferd nach FN- oder FEI-Regel starten darf und wann der Tierarzt kommen sollte.",
+  "h1": "Gilt die Influenza-Impfung am Turniertag?",
+  "lede": "Gib die letzte Impfung und den ersten Turniertag ein. Die Antwort folgt der Regel der FN oder der FEI.",
+  "rule": "Regel",
+  "last": "Datum der letzten Influenza-Impfung",
+  "empty": "Trag beide Daten ein.",
+  "future": "Die Impfung kann nicht nach heute liegen und das Turnier nicht in der Vergangenheit.",
+  "h2": "Die Regeln in Kürze",
+  "cols": [
+   "Impfung",
+   "FEI",
+   "FN"
+  ],
+  "second": "Zweite Impfung",
+  "third": "Dritte Impfung",
+  "later": "Jede weitere Impfung",
+  "start": "Frühester Start",
+  "days": "{a} bis {b} Tage nach der ersten",
+  "t_fei": "120 Tage bis 6 Monate + 21 Tage nach der zweiten",
+  "six": "Höchstens 6 Monate + 21 Tage nach der vorigen",
+  "l_fei": "Höchstens 12 Monate Abstand, und höchstens 6 Monate + 21 Tage vor dem Turnier",
+  "s_fei": "Tag 8 nach der Impfung",
+  "s_fn": "Wenn nach der zweiten Impfung 14 Tage vergangen sind, nach späteren 7 Tage",
+  "note": "Wartezeiten zählen wir als volle Tage, das ist die vorsichtige Lesart. Die FEI-Zahlen gelten für Grundimmunisierungen seit 2024 und ab dem 1. Januar 2027. Der Rechner prüft nur eine Impfung: Die ganze Reihe im Equidenpass muss lückenlos sein. Es entscheiden Equidenpass und Turniertierarzt. Frag vor der Fahrt bei deinem Verband nach.",
+  "ah": "Dieselbe Prüfung für deinen ganzen Stall",
+  "ap": "Stablekept für das iPhone merkt sich jede Impfung, jeden Hufschmied- und Tierarzttermin und zeigt vor jedem Turnier, was an dem Tag überfällig ist.",
+  "ab": "Stablekept im App Store",
+  "src": "Quellen",
+  "foot": "Pflege- und Kostenbuch für Pferde auf dem iPhone.",
+  "private": "Deine Eingaben verlassen diese Seite nicht und werden nicht gespeichert.",
+  "app": {
+   "ok": "An dem Tag gültig. Letzte Impfung {last}, gilt bis {until}.",
+   "early": "Noch zu frisch. Start möglich ab {from}.",
+   "late": "Die letzte Impfung zählt nur bis {until}.",
+   "first": "Eine Impfung reicht nicht. Zuerst muss die zweite erfolgen.",
+   "book": "Tierarzttermin zwischen {from} und {to} machen.",
+   "bookOn": "Für den Tierarzt passt nur noch {from}.",
+   "again": "Diese Impfung allein reicht nicht bis zum Turnier. Plane danach noch eine ein.",
+   "tooLate": "Kein Impftermin passt mehr zu diesem Turnier. Sprich mit Tierarzt und Veranstalter.",
+   "lapsed": "Der Abstand zwischen den Impfungen ist schon überschritten. Frag deinen Tierarzt, ob die Grundimmunisierung neu beginnen muss.",
+   "short": {
+    "ok": "Am Turniertag gültig",
+    "early": "Noch zu frisch",
+    "late": "Läuft vor dem Turnier ab",
+    "first": "Zweite Impfung fehlt"
+   },
+   "stepq": "Die letzte Impfung war die",
+   "steps": {
+    "1": "Erste",
+    "2": "Zweite",
+    "3": "Dritte oder spätere"
+   },
+   "rules": {
+    "fn": "FN",
+    "fei": "FEI"
+   },
+   "date": "Erster Tag auf dem Turnierplatz",
+   "src": {
+    "fn": "FN-Merkblatt zur LPO 2024, § 66 (April 2024)",
+    "fei": "FEI Veterinary Regulations 2027, Artikel 1003"
+   }
+  }
+ },
+ "fr": {
+  "path": "/fr/vaccin-grippe-cheval-concours/",
+  "name": "Français",
+  "title": "Vaccin grippe du cheval : valable pour le concours ?",
+  "desc": "Saisis la dernière injection et la date du concours. Vois si ton cheval peut partir selon la règle FEI ou FN, et quand faire venir le véto. Gratuit.",
+  "h1": "Le vaccin grippe est-il valable pour ton concours ?",
+  "lede": "Saisis la dernière injection et le premier jour du concours. La réponse suit la règle de la FEI ou de la FN allemande.",
+  "rule": "Règle",
+  "last": "Date de la dernière injection",
+  "empty": "Remplis les deux dates.",
+  "future": "L’injection ne peut pas être dans le futur, ni le concours dans le passé.",
+  "h2": "Les règles en bref",
+  "cols": [
+   "Injection",
+   "FEI",
+   "FN"
+  ],
+  "second": "Deuxième injection",
+  "third": "Troisième injection",
+  "later": "Chaque injection suivante",
+  "start": "Premier départ possible",
+  "days": "{a} à {b} jours après la première",
+  "t_fei": "De 120 jours à 6 mois + 21 jours après la deuxième",
+  "six": "Au plus 6 mois + 21 jours après la précédente",
+  "l_fei": "12 mois d’écart au plus, et moins de 6 mois + 21 jours avant le concours",
+  "s_fei": "8e jour après l’injection",
+  "s_fn": "Après 14 jours pleins suivant la deuxième injection, 7 jours pour les suivantes",
+  "note": "Les délais sont comptés en jours pleins, la lecture prudente. Les chiffres FEI concernent les primo-vaccinations commencées depuis 2024 et s’appliquent à partir du 1er janvier 2027. L’outil ne vérifie qu’une injection : tout l’historique du livret doit être complet. Les concours nationaux français suivent leurs propres règles. Le livret et le vétérinaire du concours font foi, vérifie auprès de ta fédération.",
+  "ah": "La même vérification pour toute ton écurie",
+  "ap": "Stablekept pour iPhone garde chaque vaccin, visite du maréchal et du véto, et montre avant chaque concours ce qui sera en retard ce jour-là.",
+  "ab": "Stablekept sur l’App Store",
+  "src": "Sources",
+  "foot": "Carnet de soins et de coûts pour chevaux, sur iPhone.",
+  "private": "Tes saisies ne quittent pas cette page et ne sont pas enregistrées.",
+  "app": {
+   "ok": "Valable ce jour-là. Dernière injection le {last}, valable jusqu’au {until}.",
+   "early": "Trop récent. Départ possible à partir du {from}.",
+   "late": "La dernière injection ne compte que jusqu’au {until}.",
+   "first": "Une injection ne suffit pas. Il faut d’abord la deuxième.",
+   "book": "Prends rendez-vous avec le véto entre le {from} et le {to}.",
+   "bookOn": "Il ne reste que le {from} pour le véto.",
+   "again": "Cette injection ne tiendra pas jusqu’au concours. Prévois-en une autre après.",
+   "tooLate": "Plus aucune date de vaccin ne convient pour ce concours. Parles-en à ton véto et à l’organisateur.",
+   "lapsed": "Le délai entre deux injections est déjà dépassé. Demande à ton véto s’il faut reprendre la primo-vaccination.",
+   "short": {
+    "ok": "Valable le jour J",
+    "early": "Trop récent",
+    "late": "Expire avant le concours",
+    "first": "Deuxième injection manquante"
+   },
+   "stepq": "La dernière injection était la",
+   "steps": {
+    "1": "Première",
+    "2": "Deuxième",
+    "3": "Troisième ou plus"
+   },
+   "rules": {
+    "fn": "FN (Allemagne)",
+    "fei": "FEI"
+   },
+   "date": "Premier jour sur place",
+   "src": {
+    "fn": "notice FN de la LPO 2024, § 66 (avril 2024)",
+    "fei": "règlement vétérinaire FEI 2027, article 1003"
+   }
+  }
+ },
+ "nl": {
+  "path": "/nl/influenza-vaccinatie-paard-wedstrijd/",
+  "name": "Nederlands",
+  "title": "Influenzavaccinatie paard: geldig voor de wedstrijd?",
+  "desc": "Vul de laatste prik en de wedstrijddatum in. Zie of je paard mag starten volgens de FEI- of FN-regel en wanneer de dierenarts moet komen. Gratis.",
+  "h1": "Is de influenzaprik geldig voor je wedstrijd?",
+  "lede": "Vul de laatste prik en de eerste wedstrijddag in. Het antwoord volgt de regel van de FEI of de Duitse FN.",
+  "rule": "Regel",
+  "last": "Datum van de laatste influenzaprik",
+  "empty": "Vul beide datums in.",
+  "future": "De prik kan niet na vandaag liggen en de wedstrijd niet in het verleden.",
+  "h2": "De regels in het kort",
+  "cols": [
+   "Prik",
+   "FEI",
+   "FN"
+  ],
+  "second": "Tweede prik",
+  "third": "Derde prik",
+  "later": "Elke volgende prik",
+  "start": "Eerste start",
+  "days": "{a} tot {b} dagen na de eerste",
+  "t_fei": "120 dagen tot 6 maanden + 21 dagen na de tweede",
+  "six": "Hoogstens 6 maanden + 21 dagen na de vorige",
+  "l_fei": "Hoogstens 12 maanden ertussen, en binnen 6 maanden + 21 dagen voor de wedstrijd",
+  "s_fei": "Dag 8 na de prik",
+  "s_fn": "Als er 14 dagen voorbij zijn na de tweede prik, 7 dagen na een latere",
+  "note": "Wachttijden tellen we als volle dagen, de voorzichtige lezing. De FEI-cijfers gelden voor basisvaccinaties die sinds 2024 zijn begonnen en vanaf 1 januari 2027. De checker kijkt naar één prik: de hele reeks in het paspoort moet kloppen. Nationale wedstrijden kunnen eigen regels hebben. Het paspoort en de wedstrijddierenarts beslissen, dus vraag het na bij je bond.",
+  "ah": "Dezelfde controle voor je hele stal",
+  "ap": "Stablekept voor iPhone bewaart elke prik, hoefsmid- en dierenartsafspraak en laat voor elke wedstrijd zien wat er die dag te laat is.",
+  "ab": "Stablekept in de App Store",
+  "src": "Bronnen",
+  "foot": "Verzorgings- en kostenlogboek voor paarden op de iPhone.",
+  "private": "Wat je invult verlaat deze pagina niet en wordt niet bewaard.",
+  "app": {
+   "ok": "Geldig op die dag. Laatste prik {last}, geldig tot en met {until}.",
+   "early": "Nog te vers. Starten mag vanaf {from}.",
+   "late": "De laatste prik telt maar tot en met {until}.",
+   "first": "Eén prik is niet genoeg. Eerst moet de tweede worden gezet.",
+   "book": "Plan de dierenarts tussen {from} en {to}.",
+   "bookOn": "Voor de dierenarts kan alleen {from} nog.",
+   "again": "Met die prik alleen haal je deze wedstrijd niet. Plan er daarna nog een.",
+   "tooLate": "Er past geen vaccinatiedatum meer bij deze wedstrijd. Overleg met je dierenarts en de organisatie.",
+   "lapsed": "De termijn tussen de prikken is al verstreken. Vraag je dierenarts of de basisvaccinatie opnieuw moet.",
+   "short": {
+    "ok": "Geldig op de dag zelf",
+    "early": "Nog te vers",
+    "late": "Verloopt vóór de wedstrijd",
+    "first": "Tweede prik ontbreekt"
+   },
+   "stepq": "De laatste prik was de",
+   "steps": {
+    "1": "Eerste",
+    "2": "Tweede",
+    "3": "Derde of later"
+   },
+   "rules": {
+    "fn": "FN (Duitsland)",
+    "fei": "FEI"
+   },
+   "date": "Eerste dag op het terrein",
+   "src": {
+    "fn": "FN-toelichting bij LPO 2024, § 66 (april 2024)",
+    "fei": "FEI Veterinary Regulations 2027, artikel 1003"
+   }
+  }
+ },
+ "sv": {
+  "path": "/sv/influensavaccin-hast-tavling/",
+  "name": "Svenska",
+  "title": "Influensavaccin för häst: gäller det på tävlingen?",
+  "desc": "Fyll i senaste sprutan och tävlingsdatum. Se om hästen får starta enligt FEI:s eller FN:s regel och när veterinären bör komma. Gratis, inget konto.",
+  "h1": "Gäller influensavaccinet på tävlingen?",
+  "lede": "Fyll i senaste sprutan och första tävlingsdagen. Svaret följer regeln från FEI eller tyska FN.",
+  "rule": "Regel",
+  "last": "Datum för senaste influensasprutan",
+  "empty": "Fyll i båda datumen.",
+  "future": "Sprutan kan inte ligga efter i dag och tävlingen inte i det förflutna.",
+  "h2": "Reglerna i korthet",
+  "cols": [
+   "Spruta",
+   "FEI",
+   "FN"
+  ],
+  "second": "Andra sprutan",
+  "third": "Tredje sprutan",
+  "later": "Varje senare spruta",
+  "start": "Tidigaste start",
+  "days": "{a} till {b} dagar efter den första",
+  "t_fei": "120 dagar till 6 månader + 21 dagar efter den andra",
+  "six": "Högst 6 månader + 21 dagar efter den förra",
+  "l_fei": "Högst 12 månader emellan, och inom 6 månader + 21 dagar före tävlingen",
+  "s_fei": "Dag 8 efter sprutan",
+  "s_fn": "När 14 dagar har gått efter den andra sprutan, 7 dagar efter en senare",
+  "note": "Vi räknar väntetider som hela dagar, den försiktiga tolkningen. FEI-siffrorna gäller grundvaccinationer som påbörjats sedan 2024 och från den 1 januari 2027. Verktyget tittar bara på en spruta: hela serien i passet måste stämma. Nationella tävlingar kan ha egna regler. Passet och tävlingsveterinären avgör, så fråga ditt förbund före resan.",
+  "ah": "Samma koll för hela stallet",
+  "ap": "Stablekept för iPhone sparar varje spruta, hovslagarbesök och kontroll, och visar före varje tävling vad som är försenat den dagen.",
+  "ab": "Stablekept i App Store",
+  "src": "Källor",
+  "foot": "Skötsel- och kostnadslogg för hästar på iPhone.",
+  "private": "Det du fyller i lämnar inte sidan och sparas inte.",
+  "app": {
+   "ok": "Giltigt den dagen. Senaste sprutan {last}, gäller till och med {until}.",
+   "early": "För nytt. Hästen får starta från {from}.",
+   "late": "Senaste sprutan räknas bara till och med {until}.",
+   "first": "En spruta räcker inte. Först behövs den andra.",
+   "book": "Boka veterinären mellan {from} och {to}.",
+   "bookOn": "Bara {from} fungerar för veterinären.",
+   "again": "Den sprutan räcker inte ända till tävlingen. Planera en till efter den.",
+   "tooLate": "Inget vaccinationsdatum passar längre för den här tävlingen. Prata med veterinären och arrangören.",
+   "lapsed": "Tiden mellan sprutorna har redan gått ut. Fråga veterinären om grundvaccinationen måste göras om.",
+   "short": {
+    "ok": "Giltigt på tävlingsdagen",
+    "early": "För nytt",
+    "late": "Går ut före tävlingen",
+    "first": "Andra sprutan saknas"
+   },
+   "stepq": "Senaste sprutan var den",
+   "steps": {
+    "1": "Första",
+    "2": "Andra",
+    "3": "Tredje eller senare"
+   },
+   "rules": {
+    "fn": "FN (Tyskland)",
+    "fei": "FEI"
+   },
+   "date": "Första dagen på tävlingsplatsen",
+   "src": {
+    "fn": "FN:s blad till LPO 2024, § 66 (april 2024)",
+    "fei": "FEI Veterinary Regulations 2027, artikel 1003"
+   }
+  }
+ },
+ "es": {
+  "path": "/es/vacuna-gripe-caballo-concurso/",
+  "name": "Español",
+  "title": "Vacuna de la gripe del caballo: ¿vale para el concurso?",
+  "desc": "Pon la última dosis y la fecha del concurso. Mira si tu caballo puede salir según la norma FEI o FN y qué días debe venir el veterinario. Gratis.",
+  "h1": "¿Vale la vacuna de la gripe para tu concurso?",
+  "lede": "Pon la última dosis y el primer día del concurso. La respuesta sigue la norma de la FEI o de la FN alemana.",
+  "rule": "Norma",
+  "last": "Fecha de la última dosis",
+  "empty": "Rellena las dos fechas.",
+  "future": "La dosis no puede ser posterior a hoy ni el concurso estar en el pasado.",
+  "h2": "Las normas en breve",
+  "cols": [
+   "Dosis",
+   "FEI",
+   "FN"
+  ],
+  "second": "Segunda dosis",
+  "third": "Tercera dosis",
+  "later": "Cada dosis posterior",
+  "start": "Primera salida posible",
+  "days": "De {a} a {b} días después de la primera",
+  "t_fei": "De 120 días a 6 meses + 21 días después de la segunda",
+  "six": "Como máximo 6 meses + 21 días después de la anterior",
+  "l_fei": "Como máximo 12 meses entre dosis, y dentro de los 6 meses + 21 días antes del concurso",
+  "s_fei": "Día 8 después de la dosis",
+  "s_fn": "Cuando han pasado 14 días tras la segunda dosis, 7 tras una posterior",
+  "note": "Contamos los plazos en días completos, la lectura prudente. Las cifras de la FEI son para primovacunaciones iniciadas desde 2024 y se aplican desde el 1 de enero de 2027. La herramienta mira una sola dosis: todo el historial del pasaporte debe estar completo. Los concursos nacionales pueden tener normas propias. Deciden el pasaporte y el veterinario del concurso; pregunta a tu federación.",
+  "ah": "La misma comprobación para toda tu cuadra",
+  "ap": "Stablekept para iPhone guarda cada vacuna, herraje y revisión, y muestra antes de cada concurso qué estará atrasado ese día.",
+  "ab": "Stablekept en el App Store",
+  "src": "Fuentes",
+  "foot": "Registro de cuidados y gastos de caballos para iPhone.",
+  "private": "Lo que escribes no sale de esta página ni se guarda.",
+  "app": {
+   "ok": "Válida ese día. Última dosis el {last}, vale hasta el {until}.",
+   "early": "Demasiado reciente. Puede salir a partir del {from}.",
+   "late": "La última dosis solo cuenta hasta el {until}.",
+   "first": "Una dosis no basta. Antes hace falta la segunda.",
+   "book": "Pide cita con el veterinario entre el {from} y el {to}.",
+   "bookOn": "Para el veterinario solo queda el {from}.",
+   "again": "Esa dosis sola no llega hasta el concurso. Planifica otra después.",
+   "tooLate": "Ya no hay fecha de vacunación que sirva para este concurso. Habla con tu veterinario y con la organización.",
+   "lapsed": "El plazo entre dosis ya ha pasado. Pregunta a tu veterinario si hay que repetir la primovacunación.",
+   "short": {
+    "ok": "Válida ese día",
+    "early": "Demasiado reciente",
+    "late": "Caduca antes del concurso",
+    "first": "Falta la segunda dosis"
+   },
+   "stepq": "La última dosis fue la",
+   "steps": {
+    "1": "Primera",
+    "2": "Segunda",
+    "3": "Tercera o posterior"
+   },
+   "rules": {
+    "fn": "FN (Alemania)",
+    "fei": "FEI"
+   },
+   "date": "Primer día en el recinto",
+   "src": {
+    "fn": "hoja de la FN sobre la LPO 2024, § 66 (abril de 2024)",
+    "fei": "Reglamento Veterinario FEI 2027, artículo 1003"
+   }
+  }
+ },
+ "it": {
+  "path": "/it/vaccino-influenza-cavallo-concorso/",
+  "name": "Italiano",
+  "title": "Vaccino influenza del cavallo: vale per il concorso?",
+  "desc": "Inserisci l’ultima dose e la data del concorso. Vedi se il cavallo può partire secondo la regola FEI o FN e quando far venire il veterinario. Gratis.",
+  "h1": "Il vaccino influenzale vale per il tuo concorso?",
+  "lede": "Inserisci l’ultima dose e il primo giorno del concorso. La risposta segue la regola della FEI o della FN tedesca.",
+  "rule": "Regola",
+  "last": "Data dell’ultima dose",
+  "empty": "Compila entrambe le date.",
+  "future": "La dose non può essere dopo oggi e il concorso non può essere nel passato.",
+  "h2": "Le regole in breve",
+  "cols": [
+   "Dose",
+   "FEI",
+   "FN"
+  ],
+  "second": "Seconda dose",
+  "third": "Terza dose",
+  "later": "Ogni dose successiva",
+  "start": "Prima partenza possibile",
+  "days": "Da {a} a {b} giorni dopo la prima",
+  "t_fei": "Da 120 giorni a 6 mesi + 21 giorni dopo la seconda",
+  "six": "Al massimo 6 mesi + 21 giorni dopo la precedente",
+  "l_fei": "Al massimo 12 mesi tra le dosi, ed entro 6 mesi + 21 giorni prima del concorso",
+  "s_fei": "Giorno 8 dopo la dose",
+  "s_fn": "Quando sono passati 14 giorni dalla seconda dose, 7 da una successiva",
+  "note": "Contiamo le attese in giorni interi, la lettura prudente. I valori FEI riguardano i cicli di base iniziati dal 2024 e valgono dal 1° gennaio 2027. Lo strumento guarda una sola dose: tutta la storia nel passaporto deve essere completa. I concorsi nazionali possono avere regole proprie. Decidono il passaporto e il veterinario di gara; chiedi alla tua federazione.",
+  "ah": "Lo stesso controllo per tutta la scuderia",
+  "ap": "Stablekept per iPhone conserva ogni vaccino, visita del maniscalco e controllo, e mostra prima di ogni concorso che cosa sarà in ritardo quel giorno.",
+  "ab": "Stablekept sull’App Store",
+  "src": "Fonti",
+  "foot": "Registro di cure e costi per cavalli su iPhone.",
+  "private": "Quello che inserisci non lascia questa pagina e non viene salvato.",
+  "app": {
+   "ok": "Valido quel giorno. Ultima dose il {last}, vale fino al {until}.",
+   "early": "Troppo recente. Può partire dal {from}.",
+   "late": "L’ultima dose conta solo fino al {until}.",
+   "first": "Una dose non basta. Prima serve la seconda.",
+   "book": "Prenota il veterinario tra il {from} e il {to}.",
+   "bookOn": "Per il veterinario resta solo il {from}.",
+   "again": "Quella dose da sola non arriva fino al concorso. Prevedine un’altra dopo.",
+   "tooLate": "Nessuna data di vaccinazione va più bene per questo concorso. Parlane con il veterinario e l’organizzatore.",
+   "lapsed": "L’intervallo tra le dosi è già scaduto. Chiedi al veterinario se va rifatto il ciclo di base.",
+   "short": {
+    "ok": "Valido quel giorno",
+    "early": "Troppo recente",
+    "late": "Scade prima del concorso",
+    "first": "Manca la seconda dose"
+   },
+   "stepq": "L’ultima dose era la",
+   "steps": {
+    "1": "Prima",
+    "2": "Seconda",
+    "3": "Terza o successiva"
+   },
+   "rules": {
+    "fn": "FN (Germania)",
+    "fei": "FEI"
+   },
+   "date": "Primo giorno sul campo gara",
+   "src": {
+    "fn": "scheda FN alla LPO 2024, § 66 (aprile 2024)",
+    "fei": "FEI Veterinary Regulations 2027, articolo 1003"
+   }
+  }
+ },
+ "tr": {
+  "path": "/tr/at-grip-asisi-yarisma/",
+  "name": "Türkçe",
+  "title": "At grip aşısı yarışma günü geçerli mi? Ücretsiz araç",
+  "desc": "Son aşıyı ve yarışma gününü gir. Atının FEI ya da FN kuralına göre start alıp alamayacağını ve veterinerin hangi günler gelmesi gerektiğini gör.",
+  "h1": "Grip aşısı yarışma günü geçerli mi?",
+  "lede": "Son aşıyı ve yarışmanın ilk gününü gir. Yanıt FEI ya da Alman FN kuralına göredir.",
+  "rule": "Kural",
+  "last": "Son grip aşısının tarihi",
+  "empty": "İki tarihi de gir.",
+  "future": "Aşı tarihi bugünden sonra, yarışma da geçmişte olamaz.",
+  "h2": "Kısaca kurallar",
+  "cols": [
+   "Aşı",
+   "FEI",
+   "FN"
+  ],
+  "second": "İkinci aşı",
+  "third": "Üçüncü aşı",
+  "later": "Sonraki her aşı",
+  "start": "En erken start",
+  "days": "Birinciden {a} ila {b} gün sonra",
+  "t_fei": "İkinciden 120 gün ile 6 ay + 21 gün sonra",
+  "six": "Öncekinden en fazla 6 ay + 21 gün sonra",
+  "l_fei": "Aralar en fazla 12 ay ve son aşı yarışmadan önceki 6 ay + 21 gün içinde",
+  "s_fei": "Aşıdan sonraki 8. gün",
+  "s_fn": "İkinci aşıdan sonra 14 gün, sonrakilerden sonra 7 gün geçince",
+  "note": "Bekleme sürelerini tam gün sayıyoruz; bu, temkinli yorumdur. FEI değerleri 2024’ten beri başlayan ilk aşı serileri içindir ve 1 Ocak 2027’den itibaren geçerlidir. Araç yalnızca bir aşıya bakar: pasaporttaki bütün geçmiş eksiksiz olmalıdır. Ulusal yarışmaların kendi kuralları olabilir. Kararı pasaport ve yarışma veterineri verir; yola çıkmadan federasyonuna sor.",
+  "ah": "Aynı kontrol bütün ahırın için",
+  "ap": "iPhone için Stablekept her aşıyı, nalbant ziyaretini ve kontrolü saklar, her yarışmadan önce o gün neyin gecikmiş olacağını gösterir.",
+  "ab": "App Store’da Stablekept",
+  "src": "Kaynaklar",
+  "foot": "iPhone için at bakım ve masraf defteri.",
+  "private": "Girdiklerin bu sayfadan çıkmaz ve kaydedilmez.",
+  "app": {
+   "ok": "O gün geçerli. Son aşı {last}, geçerlilik sonu {until}.",
+   "early": "Aşı çok yeni. At en erken {from} günü start alabilir.",
+   "late": "Son aşı yalnızca {until} tarihine kadar geçerli.",
+   "first": "Tek aşı yetmez. Önce ikincisi yapılmalı.",
+   "book": "Veterineri {from} ile {to} arasına ayarla.",
+   "bookOn": "Veteriner için yalnızca {from} uygun.",
+   "again": "O aşı tek başına bu yarışmaya yetmez. Ardından bir tane daha planla.",
+   "tooLate": "Bu yarışmaya uyan bir aşı tarihi kalmadı. Veterinerinle ve organizatörle konuş.",
+   "lapsed": "Aşılar arasındaki süre çoktan doldu. İlk aşı serisi baştan mı yapılmalı, veterinerine sor.",
+   "short": {
+    "ok": "O gün geçerli",
+    "early": "Çok yeni",
+    "late": "Yarışmadan önce doluyor",
+    "first": "İkinci aşı eksik"
+   },
+   "stepq": "Son yapılan aşı",
+   "steps": {
+    "1": "Birinci",
+    "2": "İkinci",
+    "3": "Üçüncü ya da sonrası"
+   },
+   "rules": {
+    "fn": "FN (Almanya)",
+    "fei": "FEI"
+   },
+   "date": "Yarışma alanındaki ilk gün",
+   "src": {
+    "fn": "FN’nin LPO 2024 § 66 bilgi notu (Nisan 2024)",
+    "fei": "FEI Veteriner Yönetmeliği 2027, madde 1003"
+   }
+  }
+ }
+}

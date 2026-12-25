@@ -17,4 +17,9 @@ for (const l in H) {
   assert.equal(f(0, [0]), 'ok'); assert.equal(f(42, [0]), 'soon'); assert.equal(f(49, [0]), 'down'); assert.equal(f(0, [7]), 'down'); assert.equal(f(49, [0, 49]), 'ok');
   assert.equal(a.headline(['ok', 'ok'], d.t), d.t.clear);
 }
+// flu checker: same answers as the app
+for (const [rule, last, step, show, today, state, from, until, b0, b1, again, lapsed] of JSON.parse(fs.readFileSync(process.argv[2] || new URL('../content/checker-vectors.json', import.meta.url), 'utf8'))) {
+  const r = a.flu(rule, last, step, show, today), id = [rule, last, step, show].join(' ');
+  assert.equal([r.state, r.from ?? null, r.until ?? null, r.book?.[0] ?? null, r.book?.[1] ?? null, r.again, r.lapsed].join(), [state, from, until, b0, b1, again, lapsed].join(), id);
+}
 console.log('selftest ok');

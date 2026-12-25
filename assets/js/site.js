@@ -45,7 +45,23 @@
     const k = states.includes('down') ? 'down' : 'soon', n = states.filter((x) => x === k).length;
     return n === 0 ? t.clear : n === 1 ? t[k + '1'] : t[k].replace('{d}', t.num[n]);
   }
-  const api = { addInterval, status, yearly, ics, railAt, headline };
+  /* Is one flu jab valid on the show day? Same rules as src/domain/show.ts in the app; content/checker-vectors.json comes from there. */
+  function flu(rule, last, step, show, today) {
+    const add = (d, n) => iso(parse(d) + n * DAY), max = (a, b) => (a > b ? a : b), min = (a, b) => (a < b ? a : b);
+    const limit = (d) => add(addInterval(d, 6, 'm'), 21), fn = rule === 'fn';
+    if (step === 1) {
+      const from = max(today, add(last, fn ? 28 : 21)), end = add(last, fn ? 70 : 60), to = min(end, add(show, fn ? -15 : -8)), book = from <= to;
+      return { state: 'first', book: book ? [from, to] : null, again: book && limit(to) < show, lapsed: today > end };
+    }
+    const from = add(last, fn && step === 2 ? 15 : 8), until = limit(last), base = { from, until, book: null, again: false, lapsed: false };
+    if (show < from) return { ...base, state: 'early' };
+    if (show <= until) return { ...base, state: 'ok' };
+    const end = !fn && step === 3 ? addInterval(last, 12, 'm') : until, first = max(today, !fn && step === 2 ? add(last, 120) : last), to = min(end, add(show, -8));
+    if (today > end || first > to) return { ...base, state: 'late', lapsed: today > end };
+    let start = first; while (start <= to && limit(start) < show) start = add(start, 1);
+    return start <= to ? { ...base, state: 'late', book: [start, to] } : { ...base, state: 'late', book: [first, to], again: true };
+  }
+  const api = { addInterval, status, yearly, ics, railAt, headline, flu };
   if (typeof module !== 'undefined') { module.exports = api; return; }
 
   /* ---------- fence ---------- */
@@ -131,6 +147,29 @@
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics(items, new Date().toISOString().replace(/[-:]|\.\d+/g, ''))], { type: 'text/calendar' }));
       a.download = 'horse-care.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     });
+  }
+
+  /* ---------- flu vaccination checker ---------- */
+  const chk = document.getElementById('flu');
+  if (chk) {
+    const t = JSON.parse(chk.dataset.t), $ = (id) => document.getElementById(id), now = new Date(), today = iso(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+    const fmt = (s) => new Date(parse(s)).toLocaleDateString(document.documentElement.lang, { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+    $('fl').value = iso(parse(today) - 150 * DAY); $('fs').value = iso(parse(today) + 70 * DAY); $('fl').max = today; $('fs').min = today;
+    const run = () => {
+      const last = $('fl').value, show = $('fs').value, out = $('fout'), lines = [];
+      const say = (x, bad) => { $('fsay').textContent = x; $('fsay').className = 'say ' + (bad ? 'down' : ''); out.textContent = ''; lines.forEach((l) => { const p = document.createElement('p'); p.textContent = l; out.append(p); }); };
+      $('fp').parentElement.hidden = !last || !show || last > today || show < today;
+      if (!last || !show) return say(t.empty);
+      if (last > today || show < today) return say(t.future);
+      const r = flu($('fr').value, last, Number($('fj').value), show, today), put = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => fmt(v[k]));
+      lines.push(put(t[r.state], { last, from: r.from, until: r.until }));
+      if (r.book) lines.push(put(r.book[0] === r.book[1] ? t.bookOn : t.book, { from: r.book[0], to: r.book[1] }));
+      if (r.again) lines.push(t.again);
+      if (r.lapsed) lines.push(t.lapsed); else if ((r.state === 'late' || r.state === 'first') && !r.book) lines.push(t.tooLate);
+      $('fp').className = 'pole ' + (r.state === 'ok' ? 'ok' : 'down'); $('fp').style.setProperty('--c', r.state === 'ok' ? 'var(--oxford)' : 'var(--down)');
+      say(t.short[r.state], r.state !== 'ok');
+    };
+    chk.addEventListener('input', run); run();
   }
 
   /* ---------- cost calculator ---------- */
